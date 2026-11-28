@@ -239,8 +239,77 @@ svg text{fill:var(--mut);font-family:var(--txt);font-size:11px}
   h1{font-size:32px}.barra{grid-template-columns:110px 1fr 40px}
 }
 @media (prefers-reduced-motion:no-preference){.view.on{animation:in .35s ease}@keyframes in{from{opacity:.4;transform:translateY(4px)}to{opacity:1;transform:none}}}
+/* Abertura Mola v2: respira, o anel se desenha, aperta e solta lançando as letras; sai abrindo o anel. Uma vez por aba; clique pula. */
+@property --r{syntax:'<length>';inherits:false;initial-value:0px}
+#abertura{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;cursor:pointer;background:radial-gradient(circle at 50% 46%,#FBF6F1 0,#F3E8DF 58%,#EFE2D6 100%);--cx:50%;--cy:50%}
+#abertura.sai{-webkit-mask:radial-gradient(circle at var(--cx) var(--cy),transparent var(--r),#000 calc(var(--r) + 1px));mask:radial-gradient(circle at var(--cx) var(--cy),transparent var(--r),#000 calc(var(--r) + 1px));animation:abAbre 1s cubic-bezier(.65,0,.35,1) forwards;pointer-events:none}
+#abertura.sai .ab-palco{opacity:0;transform:scale(1.06);transition:opacity .3s ease,transform .6s ease}
+.sem-abertura #abertura{display:none}
+#abertura .ab-palco{position:relative;display:flex;flex-direction:column;align-items:center;gap:22px}
+#abertura .ab-marca{position:relative;font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;color:#5C7585;font-size:clamp(72px,16vw,132px);line-height:1;display:inline-flex;align-items:baseline;letter-spacing:.04em}
+#abertura .ab-centro{position:relative;display:inline-flex;align-self:center;margin:0 .03em;transform:translateY(.08em)}
+#abertura .ab-ar{position:absolute;left:50%;top:50%;width:.6em;height:.6em;margin:-.3em 0 0 -.3em;border-radius:50%;background:radial-gradient(circle,rgba(234,217,202,.95),rgba(234,217,202,0) 70%);opacity:0;animation:abAr 1.6s ease-out .1s forwards}
+#abertura .ab-anel{position:relative;width:.6em;height:.6em;overflow:visible;animation:abMola .62s cubic-bezier(.35,0,.25,1) 1.05s both}
+#abertura .ab-aro{fill:none;stroke:#9A7254;stroke-width:6;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:100;transform:rotate(-90deg);transform-origin:32px 32px;animation:abDesenha .85s cubic-bezier(.6,0,.3,1) .2s forwards}
+#abertura .ab-pad{fill:#9A7254;transform:scale(0);animation:abPad .3s cubic-bezier(.3,1.5,.5,1) .9s forwards}
+#abertura .ab-pad.e{transform-origin:8.5px 32px}#abertura .ab-pad.d{transform-origin:55.5px 32px}
+#abertura .ab-m,#abertura .ab-la{display:inline-block;opacity:0;animation:abSalta .7s cubic-bezier(.2,1.45,.35,1) 1.36s forwards}
+#abertura .ab-m{transform:translateX(.42em) scale(.5)}#abertura .ab-la{transform:translateX(-.42em) scale(.5)}
+#abertura .ab-frase{margin:0;font:600 11px/1 'DM Sans',system-ui,sans-serif;letter-spacing:.34em;text-transform:uppercase;color:#9A7254;opacity:0;transform:translateY(6px);animation:abFrase .6s ease 1.95s forwards}
+#abertura .ab-resp{width:120px;height:2px;border-radius:2px;background:#E3D6CA;overflow:hidden;opacity:0;animation:abFrase .3s ease 2.05s forwards}
+#abertura .ab-resp i{display:block;height:100%;width:100%;background:#5C7585;transform:scaleX(0);transform-origin:left;animation:abBarra .7s ease 2.1s forwards}
+@keyframes abAr{0%{opacity:0;transform:scale(.4)}45%{opacity:1}100%{opacity:0;transform:scale(5)}}
+@keyframes abDesenha{to{stroke-dashoffset:0}}
+@keyframes abPad{to{transform:scale(1)}}
+@keyframes abMola{0%{transform:scale(1,1)}45%{transform:scale(.66,1.12)}72%{transform:scale(1.12,.93)}88%{transform:scale(.97,1.02)}100%{transform:scale(1,1)}}
+@keyframes abSalta{to{opacity:1;transform:none}}
+@keyframes abFrase{to{opacity:1;transform:none}}
+@keyframes abBarra{to{transform:scaleX(1)}}
+@keyframes abAbre{from{--r:0px}to{--r:95vmax}}
+.ab-borda{position:fixed;z-index:10000;width:190vmax;height:190vmax;margin:-95vmax 0 0 -95vmax;border-radius:50%;border:2px solid #9A7254;pointer-events:none;transform:scale(0);animation:abBorda 1s cubic-bezier(.65,0,.35,1) forwards}
+@keyframes abBorda{0%{transform:scale(0);opacity:1}75%{opacity:.7}100%{transform:scale(1);opacity:0}}
+@media (prefers-reduced-motion:reduce){#abertura{display:none}}
 </style>
+<script>
+// Abertura Mola: aparece uma vez por aba; clique pula. Sai abrindo o anel. Sem animação para quem pede menos movimento.
+(function () {
+  var visto = false;
+  try { visto = sessionStorage.getItem("mola-abertura") === "1"; } catch (e) {}
+  var reduz = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (visto || reduz) { document.documentElement.classList.add("sem-abertura"); return; }
+  try { sessionStorage.setItem("mola-abertura", "1"); } catch (e) {}
+  document.addEventListener("DOMContentLoaded", function () {
+    var el = document.getElementById("abertura");
+    if (!el) return;
+    var fim = function () {
+      if (!el.parentNode || el.classList.contains("sai")) return;
+      var anel = el.querySelector(".ab-anel");
+      if (anel) {
+        var r = anel.getBoundingClientRect();
+        el.style.setProperty("--cx", (r.left + r.width / 2) + "px");
+        el.style.setProperty("--cy", (r.top + r.height / 2) + "px");
+      }
+      el.classList.add("sai");
+      var b = document.createElement("div");
+      b.className = "ab-borda";
+      b.style.left = el.style.getPropertyValue("--cx") || "50%";
+      b.style.top = el.style.getPropertyValue("--cy") || "50%";
+      document.body.appendChild(b);
+      setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); if (b.parentNode) b.parentNode.removeChild(b); }, 1050);
+    };
+    var t = setTimeout(fim, 2950);
+    el.addEventListener("click", function () { clearTimeout(t); fim(); });
+  });
+})();
+</script>
 
+<div id="abertura" aria-hidden="true">
+  <div class="ab-palco">
+    <div class="ab-marca"><span class="ab-m">m</span><span class="ab-centro"><span class="ab-ar"></span><svg class="ab-anel" viewBox="0 0 64 64"><circle class="ab-aro" cx="32" cy="32" r="21" pathLength="100"/><rect class="ab-pad e" x="4" y="25" width="9" height="14" rx="4.5"/><rect class="ab-pad d" x="51" y="25" width="9" height="14" rx="4.5"/></svg></span><span class="ab-la">la</span></div>
+    <p class="ab-frase">Pilates e fisioterapia</p>
+    <span class="ab-resp"><i></i></span>
+  </div>
+</div>
 <div class="app">
 <nav class="lado" aria-label="Menu">
   <div class="marca"><span class="wm" role="img" aria-label="Mola"><span>m</span><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="21" fill="none" stroke="#9A7254" stroke-width="6"/><rect x="4" y="25" width="9" height="14" rx="4.5" fill="#9A7254"/><rect x="51" y="25" width="9" height="14" rx="4.5" fill="#9A7254"/></svg><span>la</span></span><small>pilates e fisioterapia</small></div>
