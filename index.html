@@ -7,7 +7,8 @@
 <style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 </head>
 <body>
-<title>Painel Centro</title>
+<title>Mola · Pilates e fisioterapia</title>
+<link rel="icon" href="data:image/svg+xml,<svg viewBox='0 0 64 64' xmlns='http://www.w3.org/2000/svg'><circle cx='32' cy='32' r='21' fill='none' stroke='%239A7254' stroke-width='6'/><rect x='4' y='25' width='9' height='14' rx='4.5' fill='%239A7254'/><rect x='51' y='25' width='9' height='14' rx='4.5' fill='%239A7254'/></svg>">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@400;500;600;700&display=swap">
 <style>
@@ -24,7 +25,8 @@ body{background:var(--bg);color:var(--ink);font-family:var(--txt);font-size:14px
 h1,h2,.nums b,.medidas b,.plano b,.prox b,.anuncio .img b,.grade .dia b{font-variant-numeric:lining-nums}
 .app{display:grid;grid-template-columns:248px 1fr;min-height:100vh}
 nav.lado{background:var(--sup);border-right:1px solid var(--linha);padding:32px 20px;display:flex;flex-direction:column;gap:32px;padding-left:max(20px,env(safe-area-inset-left,0px));position:sticky;top:0;height:100vh;overflow-y:auto}
-.marca{font-family:var(--disp);font-weight:500;font-size:28px;letter-spacing:.3em;text-transform:uppercase;color:var(--salvia)}
+.marca{display:flex;flex-direction:column;gap:8px}
+.wm{font-family:var(--disp);font-weight:500;color:var(--salvia);line-height:1;display:inline-flex;align-items:baseline;letter-spacing:.04em;font-size:44px;white-space:nowrap} .wm svg{width:.6em;height:.6em;margin:0 .03em;align-self:center;transform:translateY(.08em)}
 .marca small{display:block;font-family:var(--txt);font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:var(--pedra);margin-top:2px;font-weight:500}
 .menu{display:flex;flex-direction:column;gap:2px}
 .menu a{color:var(--soft);text-decoration:none;padding:10px 12px;border-radius:12px;display:flex;align-items:center;gap:12px;font-weight:500}
@@ -241,7 +243,7 @@ svg text{fill:var(--mut);font-family:var(--txt);font-size:11px}
 
 <div class="app">
 <nav class="lado" aria-label="Menu">
-  <div class="marca">centro<small>pilates e fisioterapia</small></div>
+  <div class="marca"><span class="wm" role="img" aria-label="Mola"><span>m</span><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="21" fill="none" stroke="#9A7254" stroke-width="6"/><rect x="4" y="25" width="9" height="14" rx="4.5" fill="#9A7254"/><rect x="51" y="25" width="9" height="14" rx="4.5" fill="#9A7254"/></svg><span>la</span></span><small>pilates e fisioterapia</small></div>
   <div class="menu" id="menu">
     <span class="grupo">Estúdio</span>
     <a href="#hoje" data-v="hoje"><i></i>Hoje</a>
