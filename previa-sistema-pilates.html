@@ -1,0 +1,496 @@
+<title>Painel Pilates · prévia</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap">
+<style>
+/* Layout: estrutura do Sayo North — barra lateral com módulos, seletor de estúdio (um "ambiente" por cliente) no topo, conteúdo em painéis. No celular a barra vira faixa de abas. */
+:root{
+  --bg:#F4F2EE; --sup:#FFFFFF; --sup2:#EDEAE4; --ink:#1E2320; --soft:#555C58; --mut:#757C78;
+  --linha:#E1DDD5; --acc:#2F6B5A; --acc-hi:#245546; --acc-s:#DDEBE5; --side:#16201C; --side2:#22302A; --on-side:#E6EEEA; --on-side-mut:#9DB0A7;
+  --ok:#2E7D4F; --alerta:#B5652A; --ruim:#B23B3B;
+  --s1:#2F6B5A; --s1s:#DDEBE5; --s2:#6A8494; --s2s:#E1E8EC; --s3:#A0785A; --s3s:#F1E6DC;
+  --f-tit:'Fraunces',Georgia,serif; --f-txt:'Manrope',system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#111513; --sup:#1A1F1C; --sup2:#232925; --ink:#EAEFEC; --soft:#B4BCB7; --mut:#8D9590; --linha:#2C332F;
+  --acc:#7CC2AC; --acc-hi:#9AD3C0; --acc-s:#1D3A31; --side:#0C100E; --side2:#18211D;
+  --ok:#6CC596; --alerta:#E39A5F; --ruim:#E57373;
+  --s1:#7CC2AC; --s1s:#1D3A31; --s2:#9DB6C5; --s2s:#22313A; --s3:#D3AA85; --s3s:#3A2C20; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#111513; --sup:#1A1F1C; --sup2:#232925; --ink:#EAEFEC; --soft:#B4BCB7; --mut:#8D9590; --linha:#2C332F;
+  --acc:#7CC2AC; --acc-hi:#9AD3C0; --acc-s:#1D3A31; --side:#0C100E; --side2:#18211D;
+  --ok:#6CC596; --alerta:#E39A5F; --ruim:#E57373;
+  --s1:#7CC2AC; --s1s:#1D3A31; --s2:#9DB6C5; --s2s:#22313A; --s3:#D3AA85; --s3s:#3A2C20; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-txt);font-size:15px;line-height:1.5}
+button,select,input{font:inherit;color:inherit}
+.app{display:grid;grid-template-columns:236px 1fr;min-height:100vh}
+nav{background:var(--side);color:var(--on-side);padding:22px 14px;display:flex;flex-direction:column;gap:3px;position:sticky;top:0;height:100vh;overflow-y:auto}
+.logo{font-family:var(--f-tit);font-size:21px;font-weight:600;padding:0 10px 16px}
+.logo small{display:block;font-family:var(--f-txt);font-size:12px;color:var(--on-side-mut);font-weight:500}
+.sep{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--on-side-mut);padding:14px 12px 4px}
+nav a{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;color:var(--on-side-mut);text-decoration:none;font-weight:600;font-size:14px}
+nav a svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+nav a[aria-current="page"]{background:var(--side2);color:var(--on-side)}
+nav a .b{margin-left:auto;background:#C9E9DD;color:#16201C;font-size:11px;font-weight:800;border-radius:99px;padding:1px 7px}
+a:focus-visible,button:focus-visible,select:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+main{min-width:0}
+.topo{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px max(16px,env(safe-area-inset-right,0px)) 14px max(16px,env(safe-area-inset-left,0px));border-bottom:1px solid var(--linha);background:var(--sup)}
+.amb{display:flex;align-items:center;gap:10px}
+.amb label{font-size:12px;color:var(--mut);font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.amb select{background:var(--sup2);border:1px solid var(--linha);border-radius:10px;padding:8px 12px;font-weight:700}
+.aviso{font-size:12px;color:var(--soft);background:var(--sup2);border-radius:99px;padding:6px 12px}
+.conteudo{padding-block:24px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
+h1{font-family:var(--f-tit);font-weight:600;font-size:30px;line-height:1.1;margin:0;text-wrap:balance}
+h2{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin:0 0 12px;font-weight:800}
+.sub{color:var(--soft);margin:4px 0 0}
+.cab{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.grid{display:grid;gap:14px}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g21{grid-template-columns:2fr 1fr}
+.card{background:var(--sup);border:1px solid var(--linha);border-radius:16px;padding:18px;min-width:0}
+.kpi .l{color:var(--mut);font-size:13px;font-weight:700}
+.kpi .v{font-size:28px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.kpi .d{font-size:12px;font-weight:700;color:var(--mut)}
+.up{color:var(--ok)!important}
+.pill{display:inline-block;font-size:12px;font-weight:800;padding:3px 10px;border-radius:99px;white-space:nowrap}
+.p-ok{background:color-mix(in srgb,var(--ok) 16%,transparent);color:var(--ok)}
+.p-al{background:color-mix(in srgb,var(--alerta) 16%,transparent);color:var(--alerta)}
+.p-ru{background:color-mix(in srgb,var(--ruim) 14%,transparent);color:var(--ruim)}
+.p-nv{background:var(--sup2);color:var(--soft)}
+.p-ac{background:var(--acc-s);color:var(--acc)}
+.btn{background:var(--acc);color:#fff;border:none;border-radius:10px;padding:9px 14px;font-weight:700;cursor:pointer}
+:root[data-theme="dark"] .btn{color:#0F1a16}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .btn{color:#0F1a16}}
+.btn.sec{background:var(--sup2);color:var(--ink)}
+.seg{display:inline-flex;background:var(--sup2);border-radius:10px;padding:3px;gap:2px}
+.seg button{border:none;background:none;padding:6px 12px;border-radius:8px;font-weight:700;font-size:13px;color:var(--soft);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--sup);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+/* serviços */
+.sv1{--c:var(--s1);--cs:var(--s1s)} .sv2{--c:var(--s2);--cs:var(--s2s)} .sv3{--c:var(--s3);--cs:var(--s3s)}
+.leg{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--soft);font-weight:600}
+.leg span{display:inline-flex;align-items:center;gap:6px}
+.leg i{width:10px;height:10px;border-radius:3px;background:var(--c)}
+/* funil */
+.funil{display:flex;flex-direction:column;gap:9px}
+.fl{display:grid;grid-template-columns:150px 1fr 44px;gap:12px;align-items:center}
+.fl span{color:var(--soft);font-weight:600;font-size:14px}
+.fl .b{height:24px;background:var(--sup2);border-radius:7px;overflow:hidden}
+.fl .b i{display:block;height:100%;background:var(--c,var(--acc))}
+.fl b{text-align:right;font-variant-numeric:tabular-nums}
+/* agenda semanal */
+.sem{overflow-x:auto}
+.cal{display:grid;grid-template-columns:56px repeat(6,minmax(120px,1fr));min-width:820px;border:1px solid var(--linha);border-radius:14px;overflow:hidden;background:var(--sup)}
+.cal .hd{background:var(--sup2);padding:10px;font-weight:800;font-size:13px;text-align:center;border-left:1px solid var(--linha)}
+.cal .hd small{display:block;color:var(--mut);font-weight:600}
+.cal .hr{padding:8px 6px;font-size:12px;color:var(--mut);font-weight:700;text-align:right;border-top:1px solid var(--linha)}
+.cal .cel{border-top:1px solid var(--linha);border-left:1px solid var(--linha);padding:5px;min-height:62px;display:flex;flex-direction:column;gap:4px}
+.slot{border:none;text-align:left;width:100%;background:var(--cs);border-left:3px solid var(--c);border-radius:7px;padding:5px 7px;cursor:pointer;font-size:12px;line-height:1.3}
+.slot b{display:block;font-size:12px}
+.slot span{color:var(--soft)}
+.slot.av{background:repeating-linear-gradient(135deg,var(--cs),var(--cs) 6px,transparent 6px,transparent 12px);}
+.slot.cheio span{color:var(--ruim);font-weight:700}
+/* detalhe */
+.det{display:flex;flex-direction:column;gap:10px}
+.det dl{display:grid;grid-template-columns:110px 1fr;gap:6px 10px;margin:0;font-size:14px}
+.det dt{color:var(--mut);font-weight:700}
+.det dd{margin:0}
+.lista{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.lista li{display:flex;justify-content:space-between;gap:8px;background:var(--sup2);border-radius:9px;padding:7px 10px;font-size:13px}
+/* kanban */
+.kan{display:grid;grid-template-columns:repeat(5,minmax(220px,1fr));gap:12px;overflow-x:auto;padding-bottom:6px}
+.col{background:var(--sup2);border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.col h3{margin:0 4px 2px;font-size:13px;display:flex;justify-content:space-between}
+.col h3 span{color:var(--mut)}
+.ag{background:var(--sup);border:1px solid var(--linha);border-left:3px solid var(--c);border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:4px;font-size:13px}
+.ag b{font-size:14px}
+.ag .m{color:var(--soft)}
+.ag .acoes{display:flex;gap:6px;margin-top:4px;flex-wrap:wrap}
+.ag .acoes span{font-size:11px;font-weight:800;padding:3px 8px;border-radius:7px;background:var(--sup2);color:var(--soft)}
+/* tabela */
+.tab{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px;min-width:680px}
+th{text-align:left;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);padding:8px 10px;border-bottom:1px solid var(--linha)}
+td{padding:10px;border-bottom:1px solid var(--linha);font-variant-numeric:tabular-nums}
+/* página pública (celular) */
+.fone{width:340px;max-width:100%;margin:0 auto;border:10px solid #121614;border-radius:38px;overflow:hidden;background:#F3E8DF;color:#2F3337;box-shadow:0 30px 60px rgba(0,0,0,.18)}
+.fone .h{background:linear-gradient(160deg,#6A8494,#3E5260);color:#F3E8DF;padding:26px 20px 22px}
+.fone .h small{letter-spacing:.3em;text-transform:uppercase;font-size:10px;color:#E6D3C2}
+.fone .h h4{font-family:var(--f-tit);font-size:26px;letter-spacing:.2em;text-transform:uppercase;margin:2px 0 6px;font-weight:500}
+.fone .h p{margin:0;font-size:13px;color:#DCE4E9}
+.fone .c{padding:16px;display:flex;flex-direction:column;gap:10px}
+.fone .t{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#8A6A4C}
+.ops{display:flex;flex-direction:column;gap:8px}
+.op{border:1px solid #E0D2C6;background:#FBF6F1;border-radius:12px;padding:10px 12px;text-align:left;cursor:pointer;color:#2F3337}
+.op b{display:block}
+.op span{font-size:12px;color:#5A5D61}
+.op[aria-pressed="true"]{border-color:#3E5260;background:#E9EEF1}
+.dias{display:flex;gap:6px;overflow-x:auto}
+.dia{border:1px solid #E0D2C6;background:#FBF6F1;border-radius:10px;padding:6px 10px;text-align:center;font-size:12px;cursor:pointer;color:#2F3337;flex:none}
+.dia[aria-pressed="true"]{background:#3E5260;color:#F3E8DF;border-color:#3E5260}
+.hrs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.hrs button{border:1px solid #E0D2C6;background:#FBF6F1;border-radius:9px;padding:7px 0;font-weight:700;font-size:13px;cursor:pointer;color:#2F3337}
+.hrs button[aria-pressed="true"]{background:#3E5260;color:#F3E8DF}
+.hrs button:disabled{opacity:.4;text-decoration:line-through;cursor:not-allowed}
+.zap{background:#25D366;color:#0B2A17;border:none;border-radius:12px;padding:12px;font-weight:800;cursor:pointer}
+.zap:disabled{opacity:.45;cursor:not-allowed}
+.msg{background:#DCF8C6;color:#173018;border-radius:12px 12px 2px 12px;padding:10px 12px;font-size:13px;align-self:flex-end;max-width:92%}
+.ev{font-size:12px;font-family:ui-monospace,Menlo,monospace;background:var(--sup2);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:4px;max-height:260px;overflow:auto}
+.ev div{display:flex;gap:8px}
+.ev b{color:var(--acc)}
+/* config */
+.cfg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.cfg .card h3{margin:0 0 8px;font-size:16px;display:flex;align-items:center;gap:8px}
+.cfg .card h3 i{width:10px;height:10px;border-radius:3px;background:var(--c)}
+.cfg dl{display:grid;grid-template-columns:120px 1fr;gap:6px 10px;margin:0;font-size:14px}
+.cfg dt{color:var(--mut);font-weight:700}
+.cfg dd{margin:0}
+/* cliente */
+.cliente-top{background:linear-gradient(135deg,#3E5260,#6A8494);color:#F3E8DF;border-radius:20px;padding:26px}
+.cliente-top h1{color:#F3E8DF}
+.cliente-top p{margin:6px 0 0;color:#DCE4E9}
+.barra{height:10px;background:var(--sup2);border-radius:99px;overflow:hidden}
+.barra i{display:block;height:100%;background:var(--acc);border-radius:99px}
+.cliente-top .barra{background:rgba(255,255,255,.2);margin-top:16px}
+.cliente-top .barra i{background:#D9BC98}
+.est{display:flex;flex-direction:column;gap:12px;text-decoration:none;color:inherit}
+.est .top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.est h3{margin:0;font-size:18px}
+.mini{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.mini div{background:var(--sup2);border-radius:10px;padding:8px 10px}
+.mini b{display:block;font-size:18px;font-variant-numeric:tabular-nums}
+.mini span{font-size:12px;color:var(--mut)}
+[hidden]{display:none!important}
+@media (max-width:1000px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.g3,.cfg{grid-template-columns:1fr}.g21{grid-template-columns:1fr}}
+@media (max-width:760px){
+  .app{grid-template-columns:1fr}
+  nav{position:static;height:auto;flex-direction:row;overflow-x:auto;padding:10px max(16px,env(safe-area-inset-left,0px))}
+  .logo,.sep{display:none}
+  nav a{white-space:nowrap}
+  .g2{grid-template-columns:1fr}
+  .fl{grid-template-columns:110px 1fr 40px}
+  .mini{grid-template-columns:repeat(2,1fr)}
+}
+</style>
+
+<div class="app">
+<nav aria-label="Módulos">
+  <div class="logo">Painel Pilates<small>Hueverton · gestor de tráfego</small></div>
+  <a href="#geral" data-v="geral"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Todos os estúdios</a>
+  <div class="sep">Estúdio selecionado</div>
+  <a href="#dashboard" data-v="dashboard"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg>Dashboard</a>
+  <a href="#agenda" data-v="agenda"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>Agenda<span class="b">6</span></a>
+  <a href="#agendamentos" data-v="agendamentos"><svg viewBox="0 0 24 24"><path d="M4 5h4v14H4zM10 5h4v9h-4zM16 5h4v5h-4z"/></svg>Agendamentos<span class="b">3</span></a>
+  <a href="#alunas" data-v="alunas"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6"/><path d="M17 11a3 3 0 1 0 0-6M22 21c0-3-2-5-5-5"/></svg>Alunas</a>
+  <a href="#resultados" data-v="resultados"><svg viewBox="0 0 24 24"><path d="M12 20V10M18 20V4M6 20v-4"/></svg>Resultados</a>
+  <div class="sep">Configurar</div>
+  <a href="#pagina" data-v="pagina"><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>Página de agendamento</a>
+  <a href="#horarios" data-v="horarios"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Serviços e horários</a>
+  <div class="sep">Acesso do cliente</div>
+  <a href="#cliente" data-v="cliente"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>O que a Nyara vê</a>
+</nav>
+
+<main>
+  <div class="topo">
+    <div class="amb"><label for="amb">Estúdio</label>
+      <select id="amb"><option>Instituto Vivara · Primavera do Leste - MT</option><option>Estúdio exemplo 2</option><option>Estúdio exemplo 3</option></select>
+    </div>
+    <span class="aviso">Prévia · números, nomes e horários são exemplos</span>
+  </div>
+
+<div class="conteudo">
+
+<!-- ========== TODOS OS ESTÚDIOS ========== -->
+<div class="wrap" id="v-geral">
+  <div class="cab"><div><h1>Todos os estúdios</h1><p class="sub">Semana de 01 a 07/12</p></div></div>
+  <div class="grid g4">
+    <div class="card kpi"><div class="l">Investido na semana</div><div class="v">R$ 420</div></div>
+    <div class="card kpi"><div class="l">Agendamentos</div><div class="v">31</div><div class="d up">+8 na semana</div></div>
+    <div class="card kpi"><div class="l">Compareceram</div><div class="v">19</div><div class="d">61% dos agendados</div></div>
+    <div class="card kpi"><div class="l">Pacotes fechados</div><div class="v">9</div><div class="d">R$ 46,70 por pacote</div></div>
+  </div>
+  <div class="grid g3">
+    <a class="card est" href="#dashboard">
+      <div class="top"><div><h3>Instituto Vivara</h3><div class="sub" style="font-size:13px">Primavera do Leste - MT</div></div><span class="pill p-ok">No ritmo</span></div>
+      <div class="mini"><div><b>14</b><span>agendaram</span></div><div><b>10</b><span>foram</span></div><div><b>4</b><span>pacotes</span></div><div><b>R$35</b><span>por pacote</span></div></div>
+      <div><div class="barra"><i style="width:24%"></i></div><small class="sub" style="font-size:12px">Meta: 12 de 50 pacotes até março</small></div>
+    </a>
+    <div class="card est">
+      <div class="top"><div><h3>Estúdio exemplo 2</h3><div class="sub" style="font-size:13px">Cidade - UF</div></div><span class="pill p-al">Atenção</span></div>
+      <div class="mini"><div><b>11</b><span>agendaram</span></div><div><b>5</b><span>foram</span></div><div><b>2</b><span>pacotes</span></div><div><b>R$70</b><span>por pacote</span></div></div>
+      <div><div class="barra"><i style="width:15%"></i></div><small class="sub" style="font-size:12px">Muitas faltas: revisar confirmação no WhatsApp</small></div>
+    </div>
+    <div class="card est">
+      <div class="top"><div><h3>Estúdio exemplo 3</h3><div class="sub" style="font-size:13px">Cidade - UF</div></div><span class="pill p-nv">Começando</span></div>
+      <div class="mini"><div><b>6</b><span>agendaram</span></div><div><b>4</b><span>foram</span></div><div><b>3</b><span>pacotes</span></div><div><b>R$47</b><span>por pacote</span></div></div>
+      <div><div class="barra"><i style="width:8%"></i></div><small class="sub" style="font-size:12px">Campanha no ar há 7 dias</small></div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== DASHBOARD ========== -->
+<div class="wrap" id="v-dashboard" hidden>
+  <div class="cab"><div><h1>Instituto Vivara</h1><p class="sub">Dashboard · semana de 01 a 07/12</p></div>
+    <div class="seg" role="group" aria-label="Período"><button aria-pressed="false">Hoje</button><button aria-pressed="true">Semana</button><button aria-pressed="false">Mês</button></div></div>
+  <div class="grid g4">
+    <div class="card kpi"><div class="l">Investido</div><div class="v">R$ 140</div><div class="d">R$ 20/dia</div></div>
+    <div class="card kpi"><div class="l">Agendamentos</div><div class="v">14</div><div class="d up">+5 na semana</div></div>
+    <div class="card kpi"><div class="l">Compareceram</div><div class="v">10</div><div class="d">71% dos agendados</div></div>
+    <div class="card kpi"><div class="l">Pacotes fechados</div><div class="v">4</div><div class="d">R$ 35 por pacote</div></div>
+  </div>
+  <div class="grid g21">
+    <div class="card"><h2>Funil da semana (Pixel + equipe)</h2>
+      <div class="funil">
+        <div class="fl"><span>Abriram a página</span><div class="b"><i style="width:100%"></i></div><b>212</b></div>
+        <div class="fl"><span>Viram o vídeo</span><div class="b"><i style="width:58%"></i></div><b>123</b></div>
+        <div class="fl"><span>Escolheram serviço</span><div class="b"><i style="width:44%"></i></div><b>94</b></div>
+        <div class="fl"><span>Agendaram</span><div class="b"><i style="width:7%"></i></div><b>14</b></div>
+        <div class="fl"><span>Compareceram</span><div class="b"><i style="width:5%"></i></div><b>10</b></div>
+        <div class="fl"><span>Fecharam pacote</span><div class="b"><i style="width:2%"></i></div><b>4</b></div>
+      </div>
+    </div>
+    <div class="card"><h2>Hoje</h2>
+      <ul class="lista">
+        <li><span>07h · LPF · Exemplo A.</span><span class="pill p-ac">Confirmada</span></li>
+        <li><span>12h · Pilates · Exemplo J.</span><span class="pill p-nv">Aguardando</span></li>
+        <li><span>18h · Pilates · Exemplo M.</span><span class="pill p-ac">Confirmada</span></li>
+      </ul>
+      <h2 style="margin-top:18px">Meta até março</h2>
+      <div class="barra"><i style="width:24%"></i></div><small class="sub" style="font-size:12px">12 de 50 pacotes · faltam 38</small>
+    </div>
+  </div>
+  <div class="grid g2">
+    <div class="card"><h2>Por serviço (agendamentos)</h2>
+      <div class="funil">
+        <div class="fl sv1" style="--c:var(--s1)"><span>Pilates</span><div class="b"><i style="width:64%"></i></div><b>9</b></div>
+        <div class="fl" style="--c:var(--s2)"><span>Hipopressivos (LPF)</span><div class="b"><i style="width:21%"></i></div><b>3</b></div>
+        <div class="fl" style="--c:var(--s3)"><span>Terapias manuais</span><div class="b"><i style="width:14%"></i></div><b>2</b></div>
+      </div>
+    </div>
+    <div class="card"><h2>Por anúncio</h2>
+      <div class="tab"><table style="min-width:0">
+        <thead><tr><th>Anúncio</th><th>Agend.</th><th>Pacotes</th><th>Custo/pacote</th></tr></thead>
+        <tbody>
+          <tr><td>Fisioterapeuta</td><td>7</td><td>2</td><td>R$ 31</td></tr>
+          <tr><td>Gestação</td><td>4</td><td>1</td><td>R$ 38</td></tr>
+          <tr><td>Ano novo</td><td>3</td><td>1</td><td>R$ 40</td></tr>
+        </tbody></table></div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== AGENDA ========== -->
+<div class="wrap" id="v-agenda" hidden>
+  <div class="cab"><div><h1>Agenda</h1><p class="sub">Semana de 08 a 13/12 · clique num horário para ver quem está</p></div>
+    <div class="leg"><span class="sv1"><i></i>Pilates</span><span class="sv2"><i></i>LPF</span><span class="sv3"><i></i>Terapias</span><span>▨ avaliação nova</span></div></div>
+  <div class="grid g21">
+    <div class="sem"><div class="cal" id="cal"></div></div>
+    <div class="card det" id="det"><h2>Horário</h2><p class="sub">Escolha um horário na agenda.</p></div>
+  </div>
+</div>
+
+<!-- ========== AGENDAMENTOS (funil) ========== -->
+<div class="wrap" id="v-agendamentos" hidden>
+  <div class="cab"><div><h1>Agendamentos</h1><p class="sub">Cada pessoa que agendou pela página, do pedido até o pacote</p></div>
+    <div class="seg" role="group" aria-label="Serviço"><button aria-pressed="true">Todos</button><button aria-pressed="false">Pilates</button><button aria-pressed="false">LPF</button><button aria-pressed="false">Terapias</button></div></div>
+  <div class="kan" id="kan"></div>
+</div>
+
+<!-- ========== ALUNAS ========== -->
+<div class="wrap" id="v-alunas" hidden>
+  <div class="cab"><div><h1>Alunas</h1><p class="sub">Quem fechou pacote · aulas restantes e vencimento</p></div><button class="btn" type="button">Nova aluna</button></div>
+  <div class="grid g4">
+    <div class="card kpi"><div class="l">Ativas</div><div class="v">38</div></div>
+    <div class="card kpi"><div class="l">Novas pelo anúncio</div><div class="v">12</div><div class="d">desde 01/12</div></div>
+    <div class="card kpi"><div class="l">Vencendo em 7 dias</div><div class="v">5</div></div>
+    <div class="card kpi"><div class="l">Sem vir há 14 dias</div><div class="v">3</div></div>
+  </div>
+  <div class="card"><div class="tab"><table>
+    <thead><tr><th>Aluna</th><th>Serviço</th><th>Plano</th><th>Aulas restantes</th><th>Vence</th><th>Origem</th><th>Situação</th></tr></thead>
+    <tbody>
+      <tr><td>Exemplo · J.</td><td>Pilates</td><td>Turma fixa 2x</td><td>7 de 8</td><td>05/01</td><td>Anúncio · Ano novo</td><td><span class="pill p-ok">Em dia</span></td></tr>
+      <tr><td>Exemplo · C.</td><td>Pilates</td><td>Sem turma fixa</td><td>3 de 8</td><td>18/12</td><td>Anúncio · Fisioterapeuta</td><td><span class="pill p-ok">Em dia</span></td></tr>
+      <tr><td>Exemplo · L.</td><td>LPF</td><td>Individual</td><td>1 de 4</td><td>10/12</td><td>Indicação</td><td><span class="pill p-al">Vencendo</span></td></tr>
+      <tr><td>Exemplo · P.</td><td>Terapias</td><td>Avulso</td><td>0 de 1</td><td>—</td><td>Instagram</td><td><span class="pill p-ru">Renovar</span></td></tr>
+    </tbody></table></div></div>
+</div>
+
+<!-- ========== RESULTADOS ========== -->
+<div class="wrap" id="v-resultados" hidden>
+  <div class="cab"><div><h1>Resultados</h1><p class="sub">Semana a semana · vira o relatório enviado ao cliente</p></div><button class="btn sec" type="button">Gerar relatório da semana</button></div>
+  <div class="card"><div class="tab"><table>
+    <thead><tr><th>Semana</th><th>Investido</th><th>Conversas</th><th>Agendou</th><th>Foi</th><th>Pacotes</th><th>Custo/pacote</th><th>Receita nova</th></tr></thead>
+    <tbody>
+      <tr><td>01–07/12</td><td>R$ 140</td><td>18</td><td>14</td><td>10</td><td>4</td><td>R$ 35</td><td>R$ [pacote × 4]</td></tr>
+      <tr><td>24–30/11</td><td>R$ 140</td><td>12</td><td>9</td><td>6</td><td>3</td><td>R$ 47</td><td>R$ [pacote × 3]</td></tr>
+      <tr><td>17–23/11</td><td>R$ 140</td><td>10</td><td>7</td><td>5</td><td>5</td><td>R$ 28</td><td>R$ [pacote × 5]</td></tr>
+    </tbody></table></div></div>
+</div>
+
+<!-- ========== PÁGINA DE AGENDAMENTO ========== -->
+<div class="wrap" id="v-pagina" hidden>
+  <div class="cab"><div><h1>Página de agendamento</h1><p class="sub">O que a pessoa vê depois do anúncio · teste o caminho e veja os eventos do Pixel ao lado</p></div></div>
+  <div class="grid g2">
+    <div class="fone">
+      <div class="h"><small>Instituto de Saúde</small><h4>Vivara</h4><p>Pilates com fisioterapeuta em Primavera do Leste. Escolha o serviço e o melhor horário.</p></div>
+      <div class="c">
+        <span class="t">1. Serviço</span>
+        <div class="ops" id="ops"></div>
+        <span class="t">2. Dia</span>
+        <div class="dias" id="dias"></div>
+        <span class="t">3. Horário</span>
+        <div class="hrs" id="hrs"></div>
+        <button class="zap" id="zap" type="button" disabled>Agendar pelo WhatsApp</button>
+        <div class="msg" id="msg" hidden></div>
+      </div>
+    </div>
+    <div class="card"><h2>Eventos enviados ao Pixel</h2>
+      <div class="ev" id="ev"><div><b>PageView</b><span>abriu a página</span></div></div>
+      <p class="sub" style="font-size:13px;margin-top:12px">Na versão real, o clique em "Agendar" também cria o agendamento aqui no painel (coluna "Pediu horário"), e a equipe confirma pelo WhatsApp.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ========== SERVIÇOS E HORÁRIOS ========== -->
+<div class="wrap" id="v-horarios" hidden>
+  <div class="cab"><div><h1>Serviços e horários</h1><p class="sub">O que aparece na página de agendamento de cada estúdio</p></div><button class="btn" type="button">Novo serviço</button></div>
+  <div class="cfg">
+    <div class="card sv1"><h3><i></i>Pilates</h3><dl>
+      <dt>Avaliação</dt><dd>50 min, com a fisioterapeuta</dd><dt>Dias</dt><dd>Seg a sáb</dd><dt>Faixas</dt><dd>07h–12h · 15h–20h</dd><dt>Vagas por horário</dt><dd>1 avaliação</dd><dt>Antecedência</dt><dd>3 horas</dd><dt>Mostra</dt><dd>Próximos 14 dias</dd></dl></div>
+    <div class="card sv2"><h3><i></i>Hipopressivos (LPF)</h3><dl>
+      <dt>Avaliação</dt><dd>40 min</dd><dt>Dias</dt><dd>Seg, qua, sex</dd><dt>Faixas</dt><dd>07h–10h · 17h–19h</dd><dt>Vagas por horário</dt><dd>1 avaliação</dd><dt>Antecedência</dt><dd>3 horas</dd><dt>Mostra</dt><dd>Próximos 14 dias</dd></dl></div>
+    <div class="card sv3"><h3><i></i>Terapias manuais</h3><dl>
+      <dt>Sessão</dt><dd>60 min</dd><dt>Dias</dt><dd>Ter e qui</dd><dt>Faixas</dt><dd>14h–19h</dd><dt>Vagas por horário</dt><dd>1 sessão</dd><dt>Antecedência</dt><dd>6 horas</dd><dt>Mostra</dt><dd>Próximos 14 dias</dd></dl></div>
+  </div>
+  <div class="card"><h2>Bloqueios</h2><ul class="lista"><li><span>24 e 25/12 · Natal</span><span class="pill p-nv">Fechado</span></li><li><span>31/12 e 01/01 · Ano novo</span><span class="pill p-nv">Fechado</span></li></ul></div>
+</div>
+
+<!-- ========== CLIENTE ========== -->
+<div class="wrap" id="v-cliente" hidden>
+  <div class="cliente-top">
+    <h1>Olá, Nyara</h1>
+    <p>Resultados do Instituto Vivara · semana de 01 a 07/12</p>
+    <div class="barra"><i style="width:24%"></i></div>
+    <p style="font-size:13px">12 de 50 pacotes até março</p>
+  </div>
+  <div class="grid g4">
+    <div class="card kpi"><div class="l">Agendaram</div><div class="v">14</div></div>
+    <div class="card kpi"><div class="l">Compareceram</div><div class="v">10</div></div>
+    <div class="card kpi"><div class="l">Pacotes fechados</div><div class="v">4</div></div>
+    <div class="card kpi"><div class="l">Investido nos anúncios</div><div class="v">R$ 140</div></div>
+  </div>
+  <div class="grid g2">
+    <div class="card"><h2>Próximas avaliações</h2><ul class="lista">
+      <li><span>Seg 08/12 · 07h · LPF</span><span>Exemplo A.</span></li>
+      <li><span>Ter 09/12 · 18h · Pilates</span><span>Exemplo M.</span></li>
+      <li><span>Qua 10/12 · 08h · Pilates</span><span>Exemplo R.</span></li></ul></div>
+    <div class="card"><h2>Marcar resultado</h2><p class="sub" style="font-size:14px">A equipe do estúdio marca aqui se a pessoa foi e se fechou. Só isso.</p>
+      <ul class="lista"><li><span>Exemplo J. · Pilates · 05/12</span><span class="pill p-ok">Fechou</span></li><li><span>Exemplo R. · Terapias · 04/12</span><span class="pill p-al">Faltou</span></li></ul></div>
+  </div>
+</div>
+
+</div>
+</main>
+</div>
+
+<script>
+var SV={pilates:{n:"Pilates",c:"sv1",d:"Avaliação com fisioterapeuta · 50 min"},lpf:{n:"Hipopressivos (LPF)",c:"sv2",d:"Avaliação · 40 min"},ter:{n:"Terapias manuais",c:"sv3",d:"Sessão · 60 min"}};
+function el(t,cls,txt){var e=document.createElement(t);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e;}
+
+/* ---------- agenda ---------- */
+var DIAS=[["Seg","08/12"],["Ter","09/12"],["Qua","10/12"],["Qui","11/12"],["Sex","12/12"],["Sáb","13/12"]];
+var HORAS=["07h","08h","12h","17h","18h","19h"];
+var AG={
+ "0-07h":[["lpf","Avaliação · Exemplo A.","Confirmada",1],["pilates","Turma · 5/6 alunas","1 vaga",0]],
+ "0-18h":[["pilates","Turma · 6/6 alunas","Cheia",0]],
+ "1-18h":[["pilates","Avaliação · Exemplo M.","Confirmada",1]],
+ "1-17h":[["ter","Sessão · Exemplo T.","Confirmada",0]],
+ "2-08h":[["pilates","Avaliação · Exemplo R.","Aguardando",1],["pilates","Turma · 4/6 alunas","2 vagas",0]],
+ "2-19h":[["lpf","Turma LPF · 3/5","2 vagas",0]],
+ "3-12h":[["pilates","Turma · 6/6 alunas","Cheia",0]],
+ "3-17h":[["ter","Avaliação · Exemplo F.","Aguardando",1]],
+ "4-07h":[["lpf","Avaliação · Exemplo G.","Confirmada",1]],
+ "4-18h":[["pilates","Turma · 5/6 alunas","1 vaga",0]],
+ "5-08h":[["pilates","Turma · 3/6 alunas","3 vagas",0]]
+};
+(function(){
+ var cal=document.getElementById("cal");
+ cal.appendChild(el("div","hd",""));
+ DIAS.forEach(function(d){var h=el("div","hd",d[0]);h.appendChild(el("small","",d[1]));cal.appendChild(h);});
+ HORAS.forEach(function(h){
+  cal.appendChild(el("div","hr",h));
+  DIAS.forEach(function(d,i){
+   var c=el("div","cel");
+   (AG[i+"-"+h]||[]).forEach(function(a){
+    var b=el("button","slot "+SV[a[0]].c+(a[3]?" av":"")+(a[2]==="Cheia"?" cheio":""));b.type="button";
+    b.appendChild(el("b","",a[1]));b.appendChild(el("span","",SV[a[0]].n+" · "+a[2]));
+    b.addEventListener("click",function(){detalhe(d,h,a);});
+    c.appendChild(b);
+   });
+   cal.appendChild(c);
+  });
+ });
+})();
+function detalhe(d,h,a){
+ var det=document.getElementById("det");det.textContent="";
+ det.appendChild(el("h2","",d[0]+" "+d[1]+" · "+h));
+ var dl=el("dl");
+ [["Serviço",SV[a[0]].n],["Tipo",a[3]?"Avaliação nova (veio da página)":"Turma"],["Situação",a[2]],["Quem",a[1].split("· ")[1]||a[1]]].forEach(function(p){dl.appendChild(el("dt","",p[0]));dl.appendChild(el("dd","",p[1]));});
+ det.appendChild(dl);
+ if(a[3]){var r=el("div","");r.style.cssText="display:flex;gap:8px;flex-wrap:wrap";["Confirmar","Compareceu","Faltou","Fechou pacote"].forEach(function(t,i){var b=el("button",i?"btn sec":"btn",t);b.type="button";r.appendChild(b);});det.appendChild(r);
+  det.appendChild(el("p","sub","Origem: anúncio \"Fisioterapeuta\" · pediu pela página em 06/12 às 21h14 (exemplo)"));}
+}
+
+/* ---------- kanban ---------- */
+var COLS=[["Pediu horário",[["pilates","Exemplo R.","Qua 10/12 · 08h","Anúncio Fisioterapeuta"],["ter","Exemplo F.","Qui 11/12 · 17h","Anúncio Ano novo"],["pilates","Exemplo D.","Sex 12/12 · 18h","Anúncio Fisioterapeuta"]]],
+ ["Confirmada",[["lpf","Exemplo A.","Seg 08/12 · 07h","Anúncio Gestação"],["pilates","Exemplo M.","Ter 09/12 · 18h","Anúncio Fisioterapeuta"]]],
+ ["Compareceu",[["pilates","Exemplo B.","Sex 05/12 · 08h","Anúncio Ano novo"],["lpf","Exemplo E.","Qui 04/12 · 07h","Anúncio Gestação"]]],
+ ["Fechou pacote",[["pilates","Exemplo J.","Pacote 2x/semana","Anúncio Ano novo"],["pilates","Exemplo C.","Sem turma fixa","Anúncio Fisioterapeuta"]]],
+ ["Faltou / não fechou",[["ter","Exemplo T.","Faltou · remarcar","Anúncio Fisioterapeuta"]]]];
+var ACOES={"Pediu horário":["Confirmar","Remarcar"],"Confirmada":["Compareceu","Faltou"],"Compareceu":["Fechou","Não fechou"],"Fechou pacote":["Virar aluna"],"Faltou / não fechou":["Remarcar","Perdido"]};
+(function(){
+ var k=document.getElementById("kan");
+ COLS.forEach(function(c){
+  var col=el("div","col"),h=el("h3","",c[0]);h.appendChild(el("span","",c[1].length));col.appendChild(h);
+  c[1].forEach(function(a){var x=el("div","ag "+SV[a[0]].c);x.appendChild(el("b","",a[1]));x.appendChild(el("div","m",SV[a[0]].n+" · "+a[2]));x.appendChild(el("div","m",a[3]));
+   var ac=el("div","acoes");(ACOES[c[0]]||[]).forEach(function(t){ac.appendChild(el("span","",t));});x.appendChild(ac);col.appendChild(x);});
+  k.appendChild(col);
+ });
+})();
+
+/* ---------- página pública (demonstração) ---------- */
+var ESC={sv:null,dia:null,hr:null};
+var PDIAS=["Seg 08","Ter 09","Qua 10","Qui 11","Sex 12","Sáb 13"];
+var PHRS={pilates:["07:00","08:00","12:00","17:00","18:00","19:00"],lpf:["07:00","08:00","17:00","18:00"],ter:["14:00","15:00","16:00","17:00"]};
+var OCUP={"pilates-Ter 09-18:00":1,"pilates-Qua 10-08:00":1,"lpf-Seg 08-07:00":1};
+function ev(nome,txt){var e=document.getElementById("ev"),d=el("div");d.appendChild(el("b","",nome));d.appendChild(el("span","",txt));e.appendChild(d);e.scrollTop=e.scrollHeight;}
+function sel(cont,btn){cont.querySelectorAll("button").forEach(function(b){b.setAttribute("aria-pressed",b===btn?"true":"false");});}
+(function(){
+ var ops=document.getElementById("ops");
+ Object.keys(SV).forEach(function(k){var b=el("button","op");b.type="button";b.setAttribute("aria-pressed","false");b.appendChild(el("b","",SV[k].n));b.appendChild(el("span","",SV[k].d));
+  b.addEventListener("click",function(){sel(ops,b);ESC.sv=k;ESC.hr=null;ev("ViewContent","serviço: "+SV[k].n);dias();hrs();atual();});ops.appendChild(b);});
+ dias();hrs();
+})();
+function dias(){var c=document.getElementById("dias");c.textContent="";PDIAS.forEach(function(d){var b=el("button","dia",d);b.type="button";b.setAttribute("aria-pressed",d===ESC.dia?"true":"false");b.disabled=!ESC.sv;
+ b.addEventListener("click",function(){ESC.dia=d;ESC.hr=null;sel(c,b);hrs();atual();});c.appendChild(b);});}
+function hrs(){var c=document.getElementById("hrs");c.textContent="";if(!ESC.sv||!ESC.dia){c.appendChild(el("span","",""));return;}
+ PHRS[ESC.sv].forEach(function(h){var b=el("button","",h);b.type="button";b.setAttribute("aria-pressed","false");b.disabled=!!OCUP[ESC.sv+"-"+ESC.dia+"-"+h];
+  b.addEventListener("click",function(){ESC.hr=h;sel(c,b);ev("EscolheuHorario",SV[ESC.sv].n+" · "+ESC.dia+" · "+h);atual();});c.appendChild(b);});}
+function atual(){document.getElementById("zap").disabled=!(ESC.sv&&ESC.dia&&ESC.hr);document.getElementById("msg").hidden=true;}
+document.getElementById("zap").addEventListener("click",function(){
+ var m=document.getElementById("msg");
+ m.textContent="Olá! Vi o anúncio do Instituto Vivara e quero agendar "+(ESC.sv==="ter"?"uma sessão de ":"uma avaliação de ")+SV[ESC.sv].n+" na "+ESC.dia.split(" ")[0]+" "+ESC.dia.split(" ")[1]+"/12 às "+ESC.hr+". Pode confirmar?";
+ m.hidden=false;ev("Schedule","agendamento: "+SV[ESC.sv].n+" · "+ESC.dia+" · "+ESC.hr);ev("→ painel","novo card em \"Pediu horário\"");
+});
+
+/* ---------- rotas ---------- */
+var VIEWS=["geral","dashboard","agenda","agendamentos","alunas","resultados","pagina","horarios","cliente"];
+function mostrar(){var v=(location.hash||"#geral").slice(1);if(VIEWS.indexOf(v)<0)v="geral";
+ VIEWS.forEach(function(n){document.getElementById("v-"+n).hidden=n!==v;});
+ document.querySelectorAll("nav a").forEach(function(a){if(a.dataset.v===v)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");});
+ window.scrollTo(0,0);}
+window.addEventListener("hashchange",mostrar);mostrar();
+document.querySelectorAll(".seg").forEach(function(s){s.querySelectorAll("button").forEach(function(b){b.type="button";b.addEventListener("click",function(){sel(s,b);});});});
+</script>

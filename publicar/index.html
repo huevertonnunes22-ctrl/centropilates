@@ -1,0 +1,738 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+</head>
+<body>
+<title>Mola · Pilates e fisioterapia</title>
+<link rel="icon" href="data:image/svg+xml,<svg viewBox='0 0 64 64' xmlns='http://www.w3.org/2000/svg'><circle cx='32' cy='32' r='21' fill='none' stroke='%239A7254' stroke-width='6'/><rect x='4' y='25' width='9' height='14' rx='4.5' fill='%239A7254'/><rect x='51' y='25' width='9' height='14' rx='4.5' fill='%239A7254'/></svg>">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: menu lateral fino + área ampla com muito respiro; linhas finas, círculos (aparelhos) como marca visual; um acento sálvia. */
+:root{
+  --bg:#F3E8DF; --sup:#FBF6F1; --ink:#2F3337; --soft:#55595E; --mut:#8C8278;
+  --linha:#E3D6CA; --salvia:#5C7585; --salvia2:#E2E8EA; --pedra:#9A7254; --rosa:#EAD9CA;
+  --ok:#4F7A5A; --alerta:#9A7254; --ruim:#A65A4E;
+  --disp:'Cormorant Garamond',Georgia,serif; --txt:'DM Sans',system-ui,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--txt);font-size:14px;line-height:1.5}
+h1,h2,.nums b,.medidas b,.plano b,.prox b,.anuncio .img b,.grade .dia b{font-variant-numeric:lining-nums}
+.app{display:grid;grid-template-columns:248px 1fr;min-height:100vh}
+nav.lado{background:var(--sup);border-right:1px solid var(--linha);padding:32px 20px;display:flex;flex-direction:column;gap:32px;padding-left:max(20px,env(safe-area-inset-left,0px));position:sticky;top:0;height:100vh;overflow-y:auto}
+.marca{display:flex;flex-direction:column;gap:8px}
+.wm{font-family:var(--disp);font-weight:500;color:var(--salvia);line-height:1;display:inline-flex;align-items:baseline;letter-spacing:.04em;font-size:44px;white-space:nowrap} .wm svg{width:.6em;height:.6em;margin:0 .03em;align-self:center;transform:translateY(.08em)}
+.marca small{display:block;font-family:var(--txt);font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:var(--pedra);margin-top:2px;font-weight:500}
+.menu{display:flex;flex-direction:column;gap:2px}
+.menu a{color:var(--soft);text-decoration:none;padding:10px 12px;border-radius:12px;display:flex;align-items:center;gap:12px;font-weight:500}
+.menu a svg{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.menu a i{width:7px;height:7px;border-radius:50%;border:1px solid currentColor;flex:none}
+.menu a:hover{color:var(--ink)}
+.menu a.on{background:var(--bg);color:var(--salvia);font-weight:600}
+.menu a.on i{background:var(--salvia);border-color:var(--salvia)}
+.menu .grupo{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--mut);padding:16px 12px 6px}
+.lado .pe{margin-top:auto;font-size:12px;color:var(--mut);display:flex;gap:10px;align-items:center;border-top:1px solid var(--linha);padding-top:16px}
+.lado .pe .av{width:34px;height:34px;border-radius:50%;background:var(--rosa);color:var(--pedra);display:flex;align-items:center;justify-content:center;font-weight:700;flex:none}
+.lado .pe b{display:block;color:var(--ink);font-size:13px}
+main{padding-block:32px 72px;padding-left:48px;padding-right:max(48px,env(safe-area-inset-right,0px));min-width:0;display:flex;flex-direction:column;gap:32px;width:100%;max-width:1360px}
+.topo{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.topo .data{font-family:var(--txt);font-weight:500;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}
+select{font:inherit;font-weight:600;color:var(--ink);background:var(--sup);border:1px solid var(--linha);border-radius:999px;padding:8px 14px}
+select:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--salvia);outline-offset:2px}
+.exemplo{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--alerta);border:1px solid currentColor;border-radius:999px;padding:3px 10px}
+h1{font-family:var(--disp);font-weight:500;font-size:44px;line-height:1.1;margin:0;letter-spacing:.01em;text-wrap:balance}
+h2{font-family:var(--disp);font-weight:600;font-size:24px;margin:0;letter-spacing:.02em}
+.rot{font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--pedra);font-weight:600}
+.sub{color:var(--soft);margin:6px 0 0;max-width:62ch}
+.view{display:none;flex-direction:column;gap:28px}
+.hero{position:relative;overflow:hidden;background:var(--sup);border:1px solid var(--linha);border-radius:28px;padding:36px 40px}
+.hero>*{position:relative}
+.hero svg.aneis{position:absolute;right:-60px;top:50%;transform:translateY(-50%);width:420px;height:420px;pointer-events:none}
+.hero .hoje-nums{display:flex;gap:40px;flex-wrap:wrap;margin-top:26px}
+.hero .hoje-nums div{display:flex;flex-direction:column}
+.hero .hoje-nums b{font-family:var(--disp);font-weight:500;font-size:38px;line-height:1;font-variant-numeric:lining-nums}
+.hero .hoje-nums span{color:var(--soft);font-size:13px;margin-top:4px}
+.hero .hoje-nums em{font-style:normal;font-size:11.5px;font-weight:600;color:var(--ok)}
+.ocbar{height:6px;border-radius:999px;background:var(--linha);margin-top:8px;width:120px;overflow:hidden}
+.ocbar i{display:block;height:100%;background:var(--salvia);border-radius:999px}
+.view.on{display:flex}
+.nums{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--linha);border-bottom:1px solid var(--linha)}
+.nums div{padding:18px 20px;border-left:1px solid var(--linha)}
+.nums div:first-child{border-left:none;padding-left:0}
+.nums b{display:block;font-family:var(--disp);font-weight:500;font-size:40px;line-height:1.1;font-variant-numeric:tabular-nums}
+.nums span{color:var(--soft);font-size:13px}
+.cols{display:grid;grid-template-columns:1.5fr 1fr;gap:28px}
+.cols>*{min-width:0}
+.bloco{background:var(--sup);border:1px solid var(--linha);border-radius:24px;padding:26px 28px;display:flex;flex-direction:column;gap:16px}
+.cab{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.cab a{color:var(--salvia);font-weight:600;text-decoration:none;font-size:13px}
+/* aulas do dia */
+.aula{display:grid;grid-template-columns:62px 1fr auto;gap:16px;align-items:center;padding:14px 10px;margin:0 -10px;border-top:1px solid var(--linha);cursor:pointer}
+.aula:hover{background:var(--bg)}
+.aula .d{display:block}
+.aula:first-of-type{border-top:none}
+.aula .h{font-size:15px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--salvia)}
+.aula .n{display:inline-flex;gap:8px;align-items:center}
+.agora{font-size:10px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--sup);background:var(--pedra);border-radius:999px;padding:2px 8px}
+.aula .n{font-weight:600}
+.aula .d{color:var(--soft);font-size:12.5px}
+.aps{display:flex;gap:5px}
+.aps i{width:16px;height:9px;border-radius:5px;border:1.5px solid var(--salvia)}
+.aps i.c{background:var(--salvia)}
+.aula.passou{opacity:.55}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--salvia2);color:var(--ink);white-space:nowrap}
+.pill.al{background:var(--rosa)}
+.pill.nv{border:1px solid var(--salvia);background:transparent;color:var(--salvia)}
+.lista{display:flex;flex-direction:column}
+.lista div{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--linha)}
+.lista div:first-child{border-top:none}
+.lista small{color:var(--soft);display:block}
+/* agenda semanal */
+.grade-wrap{overflow-x:auto}
+.grade{display:grid;grid-template-columns:56px repeat(6,minmax(120px,1fr));min-width:820px;border-top:1px solid var(--linha)}
+.grade .dia{padding:10px 8px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--mut);border-bottom:1px solid var(--linha);font-weight:600}
+.grade .dia b{display:block;font-family:var(--disp);font-weight:500;font-size:22px;letter-spacing:0;color:var(--ink)}
+.grade .dia.hj b{color:var(--salvia)}
+.grade .hr{font-size:12px;color:var(--mut);padding:8px 6px;border-bottom:1px solid var(--linha);font-variant-numeric:tabular-nums}
+.grade .cel{border-bottom:1px solid var(--linha);border-left:1px solid var(--linha);padding:5px;min-height:64px}
+.turma{border-radius:12px;padding:7px 9px;font-size:12px;cursor:pointer;background:var(--salvia2);display:flex;flex-direction:column;gap:3px;border:1px solid transparent;width:100%;text-align:left;font:inherit;font-size:12px;color:var(--ink)}
+.turma:hover{border-color:var(--salvia)}
+.turma.mat{background:var(--rosa)}
+.turma.av{background:transparent;border:1px dashed var(--salvia)}
+.turma.fis{background:var(--sup);border:1px solid var(--pedra)}
+.turma.fis b{color:var(--pedra)}
+.turma.cheia .ocup{color:var(--ruim)}
+.turma b{font-weight:600}
+.turma .ocup{color:var(--soft);font-variant-numeric:tabular-nums}
+/* painel da turma */
+.estudio{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:460px}
+.ap{aspect-ratio:1.6;max-width:100%;border:1.5px solid var(--salvia);border-radius:999px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:12px;text-align:center;padding:4px;cursor:pointer;background:transparent;color:var(--ink);font:inherit;font-size:12px}
+.ap.oc{background:var(--salvia);color:var(--sup);border-color:var(--salvia)}
+.ap.oc.falta{background:var(--rosa);color:var(--ink);border-color:var(--rosa)}
+.ap.oc.veio::after{content:"presente";font-size:9px;letter-spacing:.14em;text-transform:uppercase;opacity:.85}
+.ap.oc.falta::after{content:"faltou · reposição";font-size:9px;letter-spacing:.1em;text-transform:uppercase}
+.ap small{font-size:10px;letter-spacing:.14em;opacity:.75}
+.legenda{display:flex;gap:16px;flex-wrap:wrap;color:var(--soft);font-size:12px}
+.legenda span{display:flex;gap:6px;align-items:center}
+.legenda i{width:12px;height:12px;border-radius:50%;border:1.5px solid var(--salvia)}
+/* funil kanban */
+.kanban{display:grid;grid-template-columns:repeat(5,minmax(190px,1fr));gap:14px;overflow-x:auto;padding-bottom:6px}
+.col{display:flex;flex-direction:column;gap:10px;min-width:0}
+.col h3{margin:0;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--mut);display:flex;justify-content:space-between;font-weight:600;padding-bottom:8px;border-bottom:1px solid var(--linha)}
+.card{background:var(--sup);border:1px solid var(--linha);border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:4px}
+.card b{font-weight:600}
+.card small{color:var(--soft)}
+.card .org{font-size:11px;color:var(--salvia);font-weight:600}
+/* tabela alunas */
+.tab-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th{text-align:left;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--mut);font-weight:600;padding:10px 12px;border-bottom:1px solid var(--linha);white-space:nowrap}
+td{padding:13px 12px;border-bottom:1px solid var(--linha);white-space:nowrap}
+tr.cl{cursor:pointer}
+tr.cl:hover td{background:var(--sup)}
+.freq{display:flex;gap:3px}
+.freq i{width:8px;height:16px;border-radius:4px;background:var(--linha)}
+.freq i.f{background:var(--salvia)}
+.freq i.x{background:var(--rosa)}
+/* ficha */
+.ficha{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.ficha>*{min-width:0}
+.medidas{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.medidas div{border:1px solid var(--linha);border-radius:16px;padding:12px 14px}
+.medidas b{font-family:var(--disp);font-weight:500;font-size:28px;display:block;font-variant-numeric:tabular-nums}
+.medidas small{color:var(--soft)}
+.up{color:var(--ok);font-weight:600;font-size:12px}
+svg text{fill:var(--mut);font-family:var(--txt);font-size:11px}
+/* planos */
+.planos{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.plano{border:1px solid var(--linha);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:8px;background:var(--sup)}
+.plano b{font-family:var(--disp);font-weight:500;font-size:30px}
+.plano small{color:var(--soft)}
+.regras{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.regras div{border-top:1px solid var(--linha);padding-top:12px}
+.regras b{display:block;margin-bottom:2px}
+.regras span{color:var(--soft)}
+/* resultados */
+.barras{display:flex;flex-direction:column;gap:10px}
+.barra{display:grid;grid-template-columns:150px 1fr 48px;gap:12px;align-items:center}
+.barra div{height:10px;border-radius:999px;background:var(--linha);overflow:hidden}
+.barra div i{display:block;height:100%;background:var(--salvia);border-radius:999px}
+.barra b{text-align:right;font-variant-numeric:tabular-nums}
+/* app da aluna */
+.app-aluna{display:grid;grid-template-columns:auto 1fr;gap:36px;align-items:start}
+.cel-mock{width:330px;max-width:100%;border:1px solid var(--linha);border-radius:40px;padding:14px;background:var(--sup)}
+.tela{border-radius:28px;background:var(--bg);padding:22px 18px;min-height:560px;display:flex;flex-direction:column;gap:16px}
+.tela h4{font-family:var(--disp);font-weight:500;font-size:26px;margin:0;line-height:1.15}
+.passos{display:flex;gap:6px}
+.passos i{flex:1;height:3px;border-radius:3px;background:var(--linha)}
+.passos i.f{background:var(--salvia)}
+.opc{display:flex;flex-direction:column;gap:8px}
+.opc button{font:inherit;text-align:left;background:var(--sup);border:1px solid var(--linha);border-radius:16px;padding:12px 14px;color:var(--ink);cursor:pointer;display:flex;justify-content:space-between;gap:8px}
+.opc button:hover,.opc button.sel{border-color:var(--salvia)}
+.opc button small{color:var(--soft)}
+.dias{display:flex;gap:8px;overflow-x:auto}
+.dias button{font:inherit;border:1px solid var(--linha);background:var(--sup);border-radius:999px;padding:8px 12px;color:var(--ink);cursor:pointer;white-space:nowrap}
+.dias button.sel{background:var(--salvia);color:var(--sup);border-color:var(--salvia)}
+.btn{font:inherit;font-weight:600;border:none;background:var(--ink);color:var(--bg);border-radius:999px;padding:13px 18px;cursor:pointer;width:100%}
+.btn.sec{background:transparent;color:var(--ink);border:1px solid var(--linha)}
+.msg{background:var(--salvia2);border-radius:16px;padding:12px 14px;font-size:13px;white-space:pre-line}
+.eventos{font-size:12.5px;display:flex;flex-direction:column;gap:6px}
+.eventos div{display:flex;gap:10px;padding:8px 0;border-top:1px solid var(--linha)}
+.eventos code{font-weight:600;color:var(--salvia);font-family:ui-monospace,Menlo,monospace}
+.vazio{color:var(--mut)}
+.voc{display:flex;flex-wrap:wrap;gap:8px}
+/* horários vazios */
+.mapa-wrap{overflow-x:auto}
+.mapa{display:grid;grid-template-columns:56px repeat(6,minmax(84px,1fr));gap:6px;min-width:620px}
+.mapa .c{border-radius:12px;padding:10px 8px;font-size:12px;text-align:center;font-variant-numeric:tabular-nums;border:1px solid transparent}
+.mapa .c b{display:block;font-size:15px}
+.mapa .t{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--mut);font-weight:600;text-align:center;padding:6px 0}
+.mapa .hh{font-size:12px;color:var(--mut);display:flex;align-items:center;font-variant-numeric:tabular-nums}
+.mapa .v0{background:var(--sup);color:var(--mut);border-color:var(--linha)}
+.mapa .v1{background:var(--salvia);color:var(--sup)}
+.mapa .v2{background:var(--salvia2)}
+.mapa .v3{background:var(--rosa);border-color:var(--pedra)}
+.mapa .v3 b{color:var(--pedra)}
+.vagas{display:flex;flex-direction:column}
+.vaga{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--linha)}
+.vaga:first-child{border-top:none}
+.vaga small{color:var(--soft);display:block}
+.mini{font:inherit;font-size:12.5px;font-weight:600;border:1px solid var(--salvia);color:var(--salvia);background:transparent;border-radius:999px;padding:6px 12px;cursor:pointer;white-space:nowrap}
+.mini.sel,.mini:hover{background:var(--salvia);color:var(--sup)}
+.anuncio{border:1px solid var(--linha);border-radius:18px;overflow:hidden;background:var(--sup);max-width:340px}
+.anuncio .img{aspect-ratio:4/5;max-width:100%;background:linear-gradient(160deg,var(--rosa),var(--bg) 60%,var(--salvia2));display:flex;flex-direction:column;justify-content:flex-end;padding:22px;gap:6px}
+.anuncio .img span{font-size:10.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--pedra);font-weight:600}
+.anuncio .img b{font-family:var(--disp);font-weight:500;font-size:34px;line-height:1.05;color:var(--salvia)}
+.anuncio .img p{margin:0;color:var(--soft)}
+.anuncio .pe{padding:12px 14px;display:flex;justify-content:space-between;align-items:center;gap:8px;border-top:1px solid var(--linha);font-size:13px}
+.anuncio .pe em{font-style:normal;font-weight:600;background:var(--ink);color:var(--bg);border-radius:8px;padding:6px 10px;font-size:12px}
+/* área da aluna */
+.aba{display:flex;gap:6px;background:var(--sup);border:1px solid var(--linha);border-radius:999px;padding:4px}
+.aba button{flex:1;font:inherit;font-size:12.5px;font-weight:600;border:none;background:transparent;color:var(--soft);border-radius:999px;padding:7px 0;cursor:pointer}
+.aba button.sel{background:var(--salvia);color:var(--sup)}
+.prox{background:var(--sup);border:1px solid var(--linha);border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:6px}
+.prox b{font-family:var(--disp);font-weight:600;font-size:22px;line-height:1.1}
+.prox small{color:var(--soft)}
+.anel{display:flex;gap:14px;align-items:center}
+.anel svg{flex:none}
+.lin{display:flex;justify-content:space-between;padding:9px 0;border-top:1px solid var(--linha);font-size:13px}
+.lin span:last-child{color:var(--soft)}
+.ok-msg{color:var(--ok);font-weight:600;font-size:13px}
+.lado-txt{display:flex;flex-direction:column;gap:14px}
+.lado-txt div{border-top:1px solid var(--linha);padding-top:12px}
+.lado-txt b{display:block}
+.lado-txt span{color:var(--soft)}
+@media (max-width:1100px){.cols,.ficha{grid-template-columns:1fr}.planos{grid-template-columns:repeat(2,1fr)}.app-aluna{grid-template-columns:1fr}}
+@media (max-width:760px){
+  .app{grid-template-columns:1fr}
+  nav.lado{position:static;height:auto;border-right:none;border-bottom:1px solid var(--linha);padding:16px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));gap:12px}
+  .menu{flex-direction:row;overflow-x:auto}.menu .grupo,.lado .pe{display:none}.menu a{white-space:nowrap}
+  .hero{padding:26px 22px}.hero svg.aneis{opacity:.5;right:-160px}
+  main{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+  .nums{grid-template-columns:repeat(2,1fr)}.nums div:nth-child(3){border-left:none;padding-left:0}
+  .planos,.regras,.medidas{grid-template-columns:1fr}
+  h1{font-size:32px}.barra{grid-template-columns:110px 1fr 40px}
+}
+@media (prefers-reduced-motion:no-preference){.view.on{animation:in .35s ease}@keyframes in{from{opacity:.4;transform:translateY(4px)}to{opacity:1;transform:none}}}
+/* Abertura Mola v2: respira, o anel se desenha, aperta e solta lançando as letras; sai abrindo o anel. Uma vez por aba; clique pula. */
+@property --r{syntax:'<length>';inherits:false;initial-value:0px}
+#abertura{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;cursor:pointer;background:radial-gradient(circle at 50% 46%,#FBF6F1 0,#F3E8DF 58%,#EFE2D6 100%);--cx:50%;--cy:50%}
+#abertura.sai{-webkit-mask:radial-gradient(circle at var(--cx) var(--cy),transparent var(--r),#000 calc(var(--r) + 1px));mask:radial-gradient(circle at var(--cx) var(--cy),transparent var(--r),#000 calc(var(--r) + 1px));animation:abAbre 1s cubic-bezier(.65,0,.35,1) forwards;pointer-events:none}
+#abertura.sai .ab-palco{opacity:0;transform:scale(1.06);transition:opacity .3s ease,transform .6s ease}
+.sem-abertura #abertura{display:none}
+#abertura .ab-palco{position:relative;display:flex;flex-direction:column;align-items:center;gap:22px}
+#abertura .ab-marca{position:relative;font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;color:#5C7585;font-size:clamp(72px,16vw,132px);line-height:1;display:inline-flex;align-items:baseline;letter-spacing:.04em}
+#abertura .ab-centro{position:relative;display:inline-flex;align-self:center;margin:0 .03em;transform:translateY(.08em)}
+#abertura .ab-ar{position:absolute;left:50%;top:50%;width:.6em;height:.6em;margin:-.3em 0 0 -.3em;border-radius:50%;background:radial-gradient(circle,rgba(234,217,202,.95),rgba(234,217,202,0) 70%);opacity:0;animation:abAr 1.6s ease-out .1s forwards}
+#abertura .ab-anel{position:relative;width:.6em;height:.6em;overflow:visible;animation:abMola .62s cubic-bezier(.35,0,.25,1) 1.05s both}
+#abertura .ab-aro{fill:none;stroke:#9A7254;stroke-width:6;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:100;transform:rotate(-90deg);transform-origin:32px 32px;animation:abDesenha .85s cubic-bezier(.6,0,.3,1) .2s forwards}
+#abertura .ab-pad{fill:#9A7254;transform:scale(0);animation:abPad .3s cubic-bezier(.3,1.5,.5,1) .9s forwards}
+#abertura .ab-pad.e{transform-origin:8.5px 32px}#abertura .ab-pad.d{transform-origin:55.5px 32px}
+#abertura .ab-m,#abertura .ab-la{display:inline-block;opacity:0;animation:abSalta .7s cubic-bezier(.2,1.45,.35,1) 1.36s forwards}
+#abertura .ab-m{transform:translateX(.42em) scale(.5)}#abertura .ab-la{transform:translateX(-.42em) scale(.5)}
+#abertura .ab-frase{margin:0;font:600 11px/1 'DM Sans',system-ui,sans-serif;letter-spacing:.34em;text-transform:uppercase;color:#9A7254;opacity:0;transform:translateY(6px);animation:abFrase .6s ease 1.95s forwards}
+#abertura .ab-resp{width:120px;height:2px;border-radius:2px;background:#E3D6CA;overflow:hidden;opacity:0;animation:abFrase .3s ease 2.05s forwards}
+#abertura .ab-resp i{display:block;height:100%;width:100%;background:#5C7585;transform:scaleX(0);transform-origin:left;animation:abBarra .7s ease 2.1s forwards}
+@keyframes abAr{0%{opacity:0;transform:scale(.4)}45%{opacity:1}100%{opacity:0;transform:scale(5)}}
+@keyframes abDesenha{to{stroke-dashoffset:0}}
+@keyframes abPad{to{transform:scale(1)}}
+@keyframes abMola{0%{transform:scale(1,1)}45%{transform:scale(.66,1.12)}72%{transform:scale(1.12,.93)}88%{transform:scale(.97,1.02)}100%{transform:scale(1,1)}}
+@keyframes abSalta{to{opacity:1;transform:none}}
+@keyframes abFrase{to{opacity:1;transform:none}}
+@keyframes abBarra{to{transform:scaleX(1)}}
+@keyframes abAbre{from{--r:0px}to{--r:95vmax}}
+.ab-borda{position:fixed;z-index:10000;width:190vmax;height:190vmax;margin:-95vmax 0 0 -95vmax;border-radius:50%;border:2px solid #9A7254;pointer-events:none;transform:scale(0);animation:abBorda 1s cubic-bezier(.65,0,.35,1) forwards}
+@keyframes abBorda{0%{transform:scale(0);opacity:1}75%{opacity:.7}100%{transform:scale(1);opacity:0}}
+@media (prefers-reduced-motion:reduce){#abertura{display:none}}
+</style>
+<script>
+// Abertura Mola: aparece uma vez por aba; clique pula. Sai abrindo o anel. Sem animação para quem pede menos movimento.
+(function () {
+  var visto = false;
+  try { visto = sessionStorage.getItem("mola-abertura") === "1"; } catch (e) {}
+  var reduz = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (visto || reduz) { document.documentElement.classList.add("sem-abertura"); return; }
+  try { sessionStorage.setItem("mola-abertura", "1"); } catch (e) {}
+  document.addEventListener("DOMContentLoaded", function () {
+    var el = document.getElementById("abertura");
+    if (!el) return;
+    var fim = function () {
+      if (!el.parentNode || el.classList.contains("sai")) return;
+      var anel = el.querySelector(".ab-anel");
+      if (anel) {
+        var r = anel.getBoundingClientRect();
+        el.style.setProperty("--cx", (r.left + r.width / 2) + "px");
+        el.style.setProperty("--cy", (r.top + r.height / 2) + "px");
+      }
+      el.classList.add("sai");
+      var b = document.createElement("div");
+      b.className = "ab-borda";
+      b.style.left = el.style.getPropertyValue("--cx") || "50%";
+      b.style.top = el.style.getPropertyValue("--cy") || "50%";
+      document.body.appendChild(b);
+      setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); if (b.parentNode) b.parentNode.removeChild(b); }, 1050);
+    };
+    var t = setTimeout(fim, 2950);
+    el.addEventListener("click", function () { clearTimeout(t); fim(); });
+  });
+})();
+</script>
+
+<div id="abertura" aria-hidden="true">
+  <div class="ab-palco">
+    <div class="ab-marca"><span class="ab-m">m</span><span class="ab-centro"><span class="ab-ar"></span><svg class="ab-anel" viewBox="0 0 64 64"><circle class="ab-aro" cx="32" cy="32" r="21" pathLength="100"/><rect class="ab-pad e" x="4" y="25" width="9" height="14" rx="4.5"/><rect class="ab-pad d" x="51" y="25" width="9" height="14" rx="4.5"/></svg></span><span class="ab-la">la</span></div>
+    <p class="ab-frase">Pilates e fisioterapia</p>
+    <span class="ab-resp"><i></i></span>
+  </div>
+</div>
+<div class="app">
+<nav class="lado" aria-label="Menu">
+  <div class="marca"><span class="wm" role="img" aria-label="Mola"><span>m</span><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="21" fill="none" stroke="#9A7254" stroke-width="6"/><rect x="4" y="25" width="9" height="14" rx="4.5" fill="#9A7254"/><rect x="51" y="25" width="9" height="14" rx="4.5" fill="#9A7254"/></svg><span>la</span></span><small>pilates e fisioterapia</small></div>
+  <div class="menu" id="menu">
+    <span class="grupo">Estúdio</span>
+    <a href="#hoje" data-v="hoje"><i></i>Hoje</a>
+    <a href="#agenda" data-v="agenda"><i></i>Agenda e turmas</a>
+    <a href="#avaliacoes" data-v="avaliacoes"><i></i>Avaliações</a>
+    <a href="#alunas" data-v="alunas"><i></i>Alunas e pacientes</a>
+    <a href="#planos" data-v="planos"><i></i>Planos e reposições</a>
+    <a href="#aluna" data-v="aluna"><i></i>Área da aluna</a>
+    <span class="grupo">Tráfego</span>
+    <a href="#vagas" data-v="vagas"><i></i>Horários vazios</a>
+    <a href="#resultados" data-v="resultados"><i></i>Resultados</a>
+    <a href="#app" data-v="app"><i></i>Agendamento online</a>
+  </div>
+  <div class="pe"><span class="av">SE</span><span><b>Studio Exemplo</b>Prévia com dados de exemplo</span></div>
+</nav>
+
+<main>
+  <div class="topo">
+    <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+      <label for="estudio" class="rot">Estúdio</label>
+      <select id="estudio"><option value="viv">Studio Exemplo</option><option value="aur">Estúdio Aurora</option></select>
+      <span class="exemplo">Dados de exemplo</span>
+    </div>
+    <span class="data">Segunda · 30 de novembro</span>
+  </div>
+
+  <!-- HOJE -->
+  <section class="view" id="v-hoje">
+    <div class="hero">
+      <svg class="aneis" viewBox="0 0 420 420" aria-hidden="true"><circle cx="210" cy="210" r="200" fill="none" stroke="var(--rosa)" stroke-width="1.5"/><circle cx="210" cy="210" r="150" fill="none" stroke="var(--salvia2)" stroke-width="22"/><circle cx="210" cy="210" r="150" fill="none" stroke="var(--salvia)" stroke-width="22" stroke-linecap="round" stroke-dasharray="942" stroke-dashoffset="207" transform="rotate(-90 210 210)" opacity=".35"/><circle cx="210" cy="210" r="96" fill="none" stroke="var(--pedra)" stroke-width="1" opacity=".5"/></svg>
+      <p class="rot">Bom dia, equipe</p><h1 id="hj-tit">Hoje o estúdio está 78% ocupado.</h1>
+      <p class="sub">9 aulas, 3 avaliações experimentais vindas dos anúncios e 2 alunas com o plano acabando.</p>
+      <div class="hoje-nums">
+        <div><b>9</b><span>aulas hoje</span></div>
+        <div><b>78%</b><span>aparelhos ocupados</span><span class="ocbar"><i style="width:78%"></i></span></div>
+        <div><b>3</b><span>avaliações hoje</span><em>+2 que ontem</em></div>
+        <div><b>2</b><span>planos vencendo</span></div>
+      </div>
+    </div>
+    <div class="cols">
+      <div class="bloco"><div class="cab"><h2>Aulas de hoje</h2><a href="#agenda">Ver semana</a></div><div id="aulas-hoje"></div></div>
+      <div style="display:flex;flex-direction:column;gap:28px">
+        <div class="bloco"><div class="cab"><h2>Avaliações de hoje</h2><a href="#avaliacoes">Funil</a></div>
+          <div class="lista">
+            <div><span><b>Carla M.</b><small>Avaliação · 10h · anúncio "Dor nas costas"</small></span><span class="pill">Confirmada</span></div>
+            <div><span><b>Juliana R.</b><small>Avaliação · 15h · anúncio "Gestante"</small></span><span class="pill nv">Pediu horário</span></div>
+            <div><span><b>Patrícia S.</b><small>Avaliação · 18h · Instagram</small></span><span class="pill">Confirmada</span></div>
+          </div></div>
+        <div class="bloco"><div class="cab"><h2>Precisa de atenção</h2></div>
+          <div class="lista">
+            <div><span><b>Fernanda L.</b><small>Restam 2 aulas · plano 2x/semana</small></span><span class="pill al">Renovar</span></div>
+            <div><span><b>Beatriz C.</b><small>Plano vence sexta, 04/12</small></span><span class="pill al">Renovar</span></div>
+            <div><span><b>Marina T.</b><small>3 faltas seguidas · 1 reposição pendente</small></span><span class="pill al">Chamar</span></div>
+          </div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AGENDA -->
+  <section class="view" id="v-agenda">
+    <div><p class="rot">Agenda e turmas</p><h1>Semana de 30/11 a 05/12</h1>
+      <p class="sub">Cada turma mostra quantos aparelhos estão ocupados. Clique numa turma para ver quem está em cada reformer e marcar a presença.</p></div>
+    <div class="legenda"><span><i style="background:var(--salvia2);border-color:var(--salvia2)"></i>Reformer</span><span><i style="background:var(--rosa);border-color:var(--rosa)"></i>Mat / solo</span><span><i style="border-style:dashed"></i>Avaliação experimental</span><span><i style="border-color:var(--pedra)"></i>Fisioterapia, LPF e terapia manual (individual)</span></div>
+    <div class="grade-wrap"><div class="grade" id="grade"></div></div>
+    <div class="bloco" id="painel-turma">
+      <div class="cab"><div><p class="rot" id="pt-rot">Turma</p><h2 id="pt-tit">Reformer · Intermediário</h2></div><span class="pill" id="pt-oc">4 de 6</span></div>
+      <p class="sub" style="margin:0">Toque no aparelho para marcar: presente → faltou (gera reposição) → limpar.</p>
+      <div class="estudio" id="estudio-mapa"></div>
+      <p class="sub" style="margin:0" id="pt-inst">Instrutora: Ana · 50 min</p>
+    </div>
+  </section>
+
+  <!-- AVALIAÇÕES -->
+  <section class="view" id="v-avaliacoes">
+    <div><p class="rot">Avaliações experimentais</p><h1>Do anúncio ao plano fechado</h1>
+      <p class="sub">Quem agenda pela página entra sozinha em "Pediu horário". A equipe só arrasta para a próxima etapa.</p></div>
+    <div class="kanban" id="kanban"></div>
+  </section>
+
+  <!-- ALUNAS -->
+  <section class="view" id="v-alunas">
+    <div><p class="rot">Alunas e pacientes</p><h1>42 alunas ativas</h1>
+      <p class="sub">Frequência das últimas 8 aulas, plano e aulas restantes. Clique numa aluna para abrir a ficha de evolução.</p></div>
+    <div class="tab-wrap"><table><thead><tr><th>Aluna</th><th>Plano</th><th>Últimas 8 aulas</th><th>Restam</th><th>Vence</th><th>Origem</th></tr></thead><tbody id="tb-alunas"></tbody></table></div>
+    <div class="bloco">
+      <div class="cab"><div><p class="rot">Ficha de evolução</p><h2 id="fc-nome">Carla Mendes</h2></div><span class="pill" id="fc-plano">2x por semana · desde set/2026</span></div>
+      <div class="ficha">
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <div class="medidas">
+            <div><small>Dor (0 a 10)</small><b id="fc-dor">3</b><span class="up" id="fc-dor2">era 7</span></div>
+            <div><small>Flexão anterior</small><b>−4 cm</b><span class="up">era −15 cm</span></div>
+            <div><small>Frequência</small><b>92%</b><span class="up">23 de 25 aulas</span></div>
+          </div>
+          <div><p class="rot">Queixa e objetivo</p><p style="margin:4px 0 0" id="fc-obj">Lombalgia ao ficar sentada no trabalho. Objetivo: tirar a dor e fortalecer o centro.</p></div>
+          <div><p class="rot">Planos ativos</p><p style="margin:4px 0 0">Pilates 2x/semana · 5 aulas restantes<br>Fisioterapia · pacote de 10 sessões · 6 feitas</p></div>
+          <div><p class="rot">Restrições</p><p style="margin:4px 0 0">Evitar flexão de tronco com carga. Liberada para Reformer nível intermediário.</p></div>
+          <div><p class="rot">Última anotação da instrutora</p><p style="margin:4px 0 0">"Boa estabilização de pelve no footwork. Subir mola no próximo ciclo."</p></div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <p class="rot">Dor relatada por semana</p>
+          <svg viewBox="0 0 420 200" width="100%" role="img" aria-label="Dor caiu de 7 para 3 em 8 semanas" id="graf"></svg>
+          <p class="sub" style="margin:0">É isso que a aluna vê no app dela e o que a dona do estúdio usa para renovar o plano.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PLANOS -->
+  <section class="view" id="v-planos">
+    <div><p class="rot">Planos e reposições</p><h1>Planos e pacotes</h1><p class="sub">O sistema desconta cada aula do plano e avisa quando faltam 2 aulas ou 5 dias para vencer.</p></div>
+    <div class="planos">
+      <div class="plano"><span class="rot">Mensal</span><b>1x / semana</b><small>4 aulas no mês · 6 alunas</small></div>
+      <div class="plano"><span class="rot">Mensal</span><b>2x / semana</b><small>8 aulas no mês · 24 alunas</small></div>
+      <div class="plano"><span class="rot">Mensal</span><b>3x / semana</b><small>12 aulas no mês · 8 alunas</small></div>
+      <div class="plano"><span class="rot">Trimestral</span><b>2x / semana</b><small>24 aulas · 4 alunas</small></div>
+    </div>
+    <div><p class="rot" style="margin-bottom:10px">Pacotes de atendimento individual</p>
+    <div class="planos">
+      <div class="plano"><span class="rot">Fisioterapia</span><b>10 sessões</b><small>Sessão de 50 min · 9 pacientes</small></div>
+      <div class="plano"><span class="rot">LPF · hipopressivos</span><b>8 sessões</b><small>Sessão de 40 min · 5 pacientes</small></div>
+      <div class="plano"><span class="rot">Terapia manual</span><b>Avulsa</b><small>Sessão de 50 min · 3 pacientes</small></div>
+      <div class="plano"><span class="rot">Avaliação</span><b>Fisioterapêutica</b><small>Antes do 1º pacote · 60 min</small></div>
+    </div></div>
+    <div class="regras">
+      <div><b>Reposição</b><span>Falta avisada até 4h antes vira 1 reposição, para usar em até 30 dias.</span></div>
+      <div><b>Cancelamento</b><span>A aluna cancela pelo app. Abaixo de 4h, a aula é descontada.</span></div>
+      <div><b>Lista de espera</b><span>Turma cheia: quem está na espera recebe aviso quando um reformer libera.</span></div>
+    </div>
+    <div><p class="rot" style="margin-bottom:8px">Palavras que o sistema usa</p>
+      <div class="voc"><span class="pill">Reformer</span><span class="pill">Cadillac</span><span class="pill">Chair</span><span class="pill">Barrel</span><span class="pill">Mat / solo</span><span class="pill">Avaliação postural</span><span class="pill">Aula experimental</span><span class="pill">Reposição</span><span class="pill">Turma</span><span class="pill">Nível</span><span class="pill">Ficha de evolução</span><span class="pill">Avaliação fisioterapêutica</span><span class="pill">Sessão individual</span><span class="pill">LPF / hipopressivos</span><span class="pill">Terapia manual</span></div></div>
+  </section>
+
+  <!-- HORÁRIOS VAZIOS -->
+  <section class="view" id="v-vagas">
+    <div><p class="rot">Horários vazios → anúncio</p><h1 id="vg-tit">Esta semana sobram 0 aparelhos</h1>
+      <p class="sub">Cada aparelho vazio é aula que o estúdio deixa de vender. O anúncio passa a oferecer exatamente esses horários, e a campanha muda sozinha quando a grade enche.</p></div>
+    <div class="legenda"><span><i style="background:var(--salvia);border-color:var(--salvia)"></i>Cheia</span><span><i style="background:var(--salvia2);border-color:var(--salvia2)"></i>Poucas vagas</span><span><i style="background:var(--rosa);border-color:var(--pedra)"></i>Muitas vagas</span></div>
+    <div class="mapa-wrap"><div class="mapa" id="mapa"></div></div>
+    <div class="cols">
+      <div class="bloco"><div class="cab"><h2>Turmas para encher</h2><span class="rot">mais vazias primeiro</span></div><div class="vagas" id="lista-vagas"></div></div>
+      <div class="bloco" style="align-items:flex-start"><div class="cab" style="width:100%"><h2>Anúncio gerado</h2><span class="rot">prévia</span></div>
+        <div class="anuncio"><div class="img"><span>Studio Exemplo · Pilates</span><b id="an-tit">Últimos reformers para terça às 8h</b><p id="an-txt">Avaliação com fisioterapeuta antes da primeira aula.</p></div>
+        <div class="pe"><span>Sua cidade</span><em>Agendar</em></div></div>
+        <p class="sub" style="margin:0" id="an-pub">Público: mulheres de 28 a 55 anos, até 5 km do estúdio.</p></div>
+    </div>
+  </section>
+
+  <!-- RESULTADOS -->
+  <section class="view" id="v-resultados">
+    <div><p class="rot">Resultados · semana de 23 a 29/11</p><h1>4 planos novos vindos dos anúncios</h1>
+      <p class="sub">Esta tela é o relatório semanal que a dona do estúdio recebe.</p></div>
+    <div class="nums">
+      <div><b>R$ 140</b><span>investido no Meta</span></div>
+      <div><b>11</b><span>avaliações agendadas</span></div>
+      <div><b>7</b><span>compareceram</span></div>
+      <div><b>R$ 35</b><span>custo por plano novo</span></div>
+    </div>
+    <div class="cols">
+      <div class="bloco"><h2>Caminho da semana</h2><div class="barras" id="barras"></div></div>
+      <div class="bloco"><h2>Por anúncio</h2><div class="lista">
+        <div><span><b>Dor nas costas</b><small>6 avaliações · 3 planos</small></span><span class="pill">Melhor</span></div>
+        <div><span><b>Gestante</b><small>3 avaliações · 1 plano</small></span><span class="pill nv">Ok</span></div>
+        <div><span><b>Pilates para homens</b><small>2 avaliações · 0 plano</small></span><span class="pill al">Trocar</span></div>
+      </div></div>
+    </div>
+  </section>
+
+  <!-- ÁREA DA ALUNA -->
+  <section class="view" id="v-aluna">
+    <div><p class="rot">Área da aluna</p><h1>O que a aluna vê no celular</h1>
+      <p class="sub">A aluna entra com o número do WhatsApp. Vê as próximas aulas, quanto falta no plano e a própria evolução, e remarca sozinha.</p></div>
+    <div class="app-aluna">
+      <div class="cel-mock"><div class="tela" id="tela-aluna"></div></div>
+      <div class="lado-txt">
+        <div><b>Remarcar sem mandar mensagem</b><span>Com 4h de antecedência ou mais, a aula vira reposição e ela escolhe outro horário com vaga.</span></div>
+        <div><b>Plano à vista</b><span>Quando faltam 2 aulas aparece o botão de renovar pelo Pix. A recepção não precisa cobrar.</span></div>
+        <div><b>Evolução</b><span>A dor caindo semana a semana. É o que faz a aluna continuar e indicar amigas.</span></div>
+        <div><b>A cara do estúdio</b><span>Cores e nome de cada estúdio. A aluna não vê o nome do sistema.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- APP DA ALUNA -->
+  <section class="view" id="v-app">
+    <div><p class="rot">Página de agendamento dos anúncios</p><h1>A aluna escolhe a aula e o reformer</h1>
+      <p class="sub">Teste o caminho no celular ao lado. Cada passo manda um evento para o Pixel do Meta e cria o card no funil.</p></div>
+    <div class="app-aluna">
+      <div class="cel-mock"><div class="tela" id="tela"></div></div>
+      <div class="bloco"><h2>Eventos enviados</h2><div class="eventos" id="eventos"><div class="vazio">Comece pelo celular ao lado.</div></div></div>
+    </div>
+  </section>
+</main>
+</div>
+
+<script>
+var DIAS=["Seg 30","Ter 01","Qua 02","Qui 03","Sex 04","Sáb 05"];
+var HORAS=["07:00","08:00","10:00","15:00","17:00","18:00","19:00"];
+var NOMES=["Ana P.","Beatriz C.","Carla M.","Daniela F.","Elaine R.","Fernanda L.","Gisele A.","Helena B.","Ingrid S.","Joana V.","Karen D.","Luana M."];
+function r(i){return (i*7919)%97;}
+// turmas: [dia, hora, tipo, nivel, ocupadas, total]
+var TURMAS=[];
+DIAS.forEach(function(d,di){HORAS.forEach(function(h,hi){
+  var k=r(di*10+hi+3); if(di===5&&hi>2) return; if(k%5===0&&(di+hi)%3===0) return;
+  if(k%5===0||k%7===3){var ind=["Fisioterapia","LPF","Terapia manual"][k%3];TURMAS.push({d:di,h:hi,tipo:ind,ind:true,nivel:"Sessão individual",oc:1,tot:1,pac:NOMES[(k+5)%NOMES.length],id:TURMAS.length});return;}
+  var tipo=k%4===0?"Mat":"Reformer"; var tot=tipo==="Mat"?8:6;
+  var oc=Math.min(tot,2+(k%(tot)));
+  var av=(k%9===1);
+  TURMAS.push({d:di,h:hi,tipo:av?"Avaliação":tipo,nivel:["Iniciante","Intermediário","Avançado"][k%3],oc:av?1:oc,tot:av?1:tot,id:TURMAS.length});
+});});
+
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+
+// HOJE
+(function(){
+  var el=document.getElementById("aulas-hoje"),html="";
+  var AV=["Carla M.","Juliana R.","Patrícia S."],na=0;
+  TURMAS.filter(function(t){return t.d===0;}).forEach(function(t,i){
+    var dots="";for(var j=0;j<t.tot;j++)dots+='<i class="'+(j<t.oc?"c":"")+'"></i>';
+    html+='<div class="aula'+(i<1?' passou':'')+'" data-id="'+t.id+'"><span class="h">'+HORAS[t.h]+'</span><span><span class="n">'+t.tipo+(t.tipo==="Avaliação"?" experimental":t.ind?" · individual":" · "+t.nivel)+(i===1?'<span class="agora">agora</span>':'')+'</span><span class="d">'+(t.tipo==="Avaliação"?AV[(na++)%3]+" · veio do anúncio":t.ind?t.pac+" · sessão 6 de 10 do pacote":t.oc+" de "+t.tot+" aparelhos")+'</span></span><span class="aps">'+dots+'</span></div>';
+  });
+  el.innerHTML=html;
+  el.addEventListener("click",function(e){var a=e.target.closest(".aula");if(a){abrirTurma(+a.dataset.id);location.hash="agenda";}});
+})();
+
+// AGENDA
+(function(){
+  var g=document.getElementById("grade"),html='<div class="dia"></div>';
+  DIAS.forEach(function(d,i){var p=d.split(" ");html+='<div class="dia'+(i===0?' hj':'')+'">'+p[0]+'<b>'+p[1]+'</b></div>';});
+  HORAS.forEach(function(h,hi){
+    html+='<div class="hr">'+h+'</div>';
+    DIAS.forEach(function(d,di){
+      var t=TURMAS.filter(function(x){return x.d===di&&x.h===hi;})[0];
+      html+='<div class="cel">'+(t?'<button class="turma'+(t.tipo==="Mat"?" mat":"")+(t.tipo==="Avaliação"?" av":"")+(t.ind?" fis":"")+(t.oc>=t.tot&&t.tipo!=="Avaliação"&&!t.ind?" cheia":"")+'" data-id="'+t.id+'"><b>'+t.tipo+'</b><span>'+(t.tipo==="Avaliação"?"Experimental":t.nivel)+'</span><span class="ocup">'+(t.tipo==="Avaliação"?"vinda do anúncio":t.ind?esc(t.pac):(t.oc>=t.tot?"cheia · ":"")+t.oc+"/"+t.tot)+'</span></button>':'')+'</div>';
+    });
+  });
+  g.innerHTML=html;
+  g.addEventListener("click",function(e){var b=e.target.closest(".turma");if(b)abrirTurma(+b.dataset.id);});
+})();
+var MARCAS={};
+function abrirTurma(id){
+  var t=TURMAS[id];
+  document.getElementById("pt-rot").textContent=DIAS[t.d]+" · "+HORAS[t.h];
+  document.getElementById("pt-tit").textContent=t.tipo==="Avaliação"?"Avaliação experimental":t.ind?t.tipo+" · sessão individual":t.tipo+" · "+t.nivel;
+  document.getElementById("pt-oc").textContent=t.oc+" de "+t.tot;
+  var m=document.getElementById("estudio-mapa"),html="";
+  for(var j=0;j<t.tot;j++){
+    var oc=j<t.oc,nm=t.tipo==="Avaliação"?"Carla M.":t.ind?t.pac:NOMES[(id*3+j)%NOMES.length],k=id+"-"+j,st=MARCAS[k]||"";
+    html+='<button class="ap'+(oc?" oc "+st:"")+'" data-k="'+k+'" '+(oc?"":"disabled")+'><small>'+(t.ind?"SALA DE ATENDIMENTO":t.tipo==="Mat"?"COLCHONETE "+(j+1):"REFORMER "+(j+1))+'</small>'+(oc?esc(nm):"livre")+'</button>';
+  }
+  m.innerHTML=html;m.dataset.id=id;
+}
+document.getElementById("estudio-mapa").addEventListener("click",function(e){
+  var b=e.target.closest(".ap.oc");if(!b)return;var k=b.dataset.k,s=MARCAS[k]||"";
+  MARCAS[k]=s===""?"veio":s==="veio"?"falta":"";abrirTurma(+this.dataset.id);
+});
+abrirTurma(TURMAS.filter(function(t){return t.d===0&&t.tipo==="Reformer";})[0].id);
+
+// AVALIAÇÕES
+var FUNIL=[
+ ["Pediu horário",[["Juliana R.","Seg 15h · Gestante"],["Renata O.","Ter 08h · Dor nas costas"],["Sueli P.","Qua 18h · Dor nas costas"]]],
+ ["Confirmada",[["Carla M.","Seg 10h · Dor nas costas"],["Patrícia S.","Seg 18h · Instagram"]]],
+ ["Veio na avaliação",[["Tatiane G.","Sex 27 · Gestante"],["Vanessa B.","Qui 26 · Dor nas costas"]]],
+ ["Fechou plano",[["Marta A.","2x/semana · Dor nas costas"],["Lívia N.","3x/semana · Dor nas costas"],["Rosa E.","2x/semana · Gestante"],["Clara F.","1x/semana · Dor nas costas"]]],
+ ["Não fechou",[["Bruna K.","Faltou · remarcar"],["Diego M.","Achou caro"]]]
+];
+document.getElementById("kanban").innerHTML=FUNIL.map(function(c){
+  return '<div class="col"><h3>'+c[0]+'<span>'+c[1].length+'</span></h3>'+c[1].map(function(p){var s=p[1].split(" · ");return '<div class="card"><b>'+p[0]+'</b><small>'+s[0]+'</small><span class="org">'+s[1]+'</span></div>';}).join("")+'</div>';
+}).join("");
+
+// ALUNAS
+var ALUNAS=[
+ ["Carla Mendes","2x/semana","FFFFFFXF",5,"18/12","Anúncio",[7,7,6,5,5,4,3,3],"Lombalgia ao ficar sentada no trabalho. Objetivo: tirar a dor e fortalecer o centro."],
+ ["Fernanda Lima","2x/semana","FFXFFFFF",2,"03/12","Indicação",[5,5,4,4,4,3,3,2],"Postura e tensão no pescoço. Objetivo: melhorar a postura no computador."],
+ ["Beatriz Costa","3x/semana","FFFFFFFF",6,"04/12","Anúncio",[6,5,5,4,3,3,2,2],"Pós-parto (8 meses). Objetivo: retomar força abdominal e assoalho pélvico."],
+ ["Marina Torres","1x/semana","FXXXFF--",1,"10/12","Instagram",[4,4,5,5,5,4,4,4],"Rigidez no quadril. Objetivo: ganhar mobilidade."],
+ ["Helena Barros","2x/semana","FFFFXFFF",7,"22/12","Anúncio",[8,7,6,6,5,4,4,3],"Hérnia L4-L5 com liberação médica. Objetivo: voltar a caminhar sem dor."],
+ ["Ingrid Souza","Trimestral","FFFFFFFF",15,"28/02","Indicação",[3,3,2,2,2,1,1,1],"Condicionamento. Objetivo: força e flexibilidade."]
+];
+var tb=document.getElementById("tb-alunas");
+tb.innerHTML=ALUNAS.map(function(a,i){
+  var f=a[2].split("").map(function(c){return '<i class="'+(c==="F"?"f":c==="X"?"x":"")+'"></i>';}).join("");
+  return '<tr class="cl" data-i="'+i+'"><td><b>'+a[0]+'</b></td><td>'+a[1]+'</td><td><span class="freq">'+f+'</span></td><td>'+(a[3]<=2?'<span class="pill al">'+a[3]+' aulas</span>':a[3]+' aulas')+'</td><td>'+a[4]+'</td><td>'+a[5]+'</td></tr>';
+}).join("");
+tb.addEventListener("click",function(e){var tr=e.target.closest("tr");if(tr)ficha(+tr.dataset.i);});
+function ficha(i){
+  var a=ALUNAS[i];
+  document.getElementById("fc-nome").textContent=a[0];
+  document.getElementById("fc-plano").textContent=a[1];
+  document.getElementById("fc-dor").textContent=a[6][7];
+  document.getElementById("fc-dor2").textContent="era "+a[6][0];
+  document.getElementById("fc-obj").textContent=a[7];
+  var W=420,H=200,L=30,B=170,T=14,R=410,s=document.getElementById("graf"),pts=a[6].map(function(v,j){return [L+j*(R-L)/7,B-(v/10)*(B-T)];});
+  var g="";[0,5,10].forEach(function(v){var y=B-(v/10)*(B-T);g+='<line x1="'+L+'" x2="'+R+'" y1="'+y+'" y2="'+y+'" stroke="var(--linha)"/><text x="4" y="'+(y+4)+'">'+v+'</text>';});
+  var d=pts.map(function(p,j){return (j?"L":"M")+p[0].toFixed(1)+" "+p[1].toFixed(1);}).join(" ");
+  g+='<path d="'+d+" L"+R+" "+B+" L"+L+" "+B+' Z" fill="var(--salvia2)"/>';
+  g+='<path d="'+d+'" fill="none" stroke="var(--salvia)" stroke-width="2"/>';
+  pts.forEach(function(p,j){g+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+(j===7?5:3)+'" fill="'+(j===7?"var(--salvia)":"var(--sup)")+'" stroke="var(--salvia)" stroke-width="1.5"/>';});
+  g+='<text x="'+L+'" y="192">sem 1</text><text x="'+(R-30)+'" y="192">sem 8</text>';
+  s.innerHTML=g;s.setAttribute("aria-label","Dor foi de "+a[6][0]+" para "+a[6][7]+" em 8 semanas");
+}
+ficha(0);
+
+// RESULTADOS
+document.getElementById("barras").innerHTML=[["Viram o anúncio",4210],["Abriram a página",318],["Escolheram horário",19],["Agendaram",11],["Vieram",7],["Fecharam plano",4]].map(function(b,i,arr){
+  var w=i===0?100:Math.max(3,Math.round(Math.sqrt(b[1]/arr[0][1])*100));
+  return '<div class="barra"><span>'+b[0]+'</span><div><i style="width:'+w+'%"></i></div><b>'+b[1].toLocaleString("pt-BR")+'</b></div>';
+}).join("")+'<p class="sub" style="margin:4px 0 0">Barras em escala de raiz quadrada para as etapas pequenas aparecerem.</p>';
+
+// APP DA ALUNA
+var EST={passo:0,aula:null,dia:null,hora:null,ap:null};
+var AULAS=[["Avaliação experimental","Primeira vez no estúdio · 50 min"],["Reformer","Turma de até 6 · 50 min"],["Pilates gestante","Turma de até 4 · 50 min"]];
+function evento(nome,txt){
+  var e=document.getElementById("eventos");if(e.querySelector(".vazio"))e.innerHTML="";
+  var d=document.createElement("div");d.innerHTML='<code></code><span></span>';d.firstChild.textContent=nome;d.lastChild.textContent=txt;e.appendChild(d);
+}
+function tela(){
+  var t=document.getElementById("tela"),p=EST.passo,bar='<div class="passos">'+[0,1,2,3].map(function(i){return '<i class="'+(i<=p?"f":"")+'"></i>';}).join("")+'</div>',h="";
+  if(p===0){h='<span class="rot">Studio Exemplo</span><h4>Qual aula você quer?</h4><div class="opc">'+AULAS.map(function(a,i){return '<button data-a="'+i+'"><span><b>'+a[0]+'</b><br><small>'+a[1]+'</small></span><span>›</span></button>';}).join("")+'</div>';}
+  if(p===1){h='<span class="rot">'+AULAS[EST.aula][0]+'</span><h4>Escolha o dia e o horário</h4><div class="dias">'+DIAS.slice(0,5).map(function(d){return '<button data-d="'+d+'" class="'+(EST.dia===d?"sel":"")+'">'+d+'</button>';}).join("")+'</div><div class="opc">'+(EST.dia?["08:00","10:00","18:00"].map(function(x){return '<button data-h="'+x+'"><span>'+x+'</span><small>2 aparelhos livres</small></button>';}).join(""):'<span class="vazio">Escolha um dia.</span>')+'</div>';}
+  if(p===2){h='<span class="rot">'+EST.dia+' · '+EST.hora+'</span><h4>Escolha seu reformer</h4><div class="estudio" style="grid-template-columns:repeat(3,1fr)">'+[1,2,3,4,5,6].map(function(i){var oc=[1,2,4,5].indexOf(i)>=0;return '<button class="ap'+(oc?" oc":"")+(EST.ap===i?" sel":"")+'" data-p="'+i+'" '+(oc?"disabled":"")+' style="'+(EST.ap===i?"background:var(--ink);color:var(--bg);border-color:var(--ink)":"")+'"><small>R'+i+'</small>'+(oc?"ocupado":"livre")+'</button>';}).join("")+'</div><span class="vazio" style="font-size:12px">Reformer 3 fica perto da janela.</span>';}
+  if(p===3){h='<span class="rot">Quase lá</span><h4>Confirmar pelo WhatsApp</h4><div class="msg">Olá! Quero agendar:\n'+AULAS[EST.aula][0]+'\n'+EST.dia+'/12 às '+EST.hora+' · Reformer '+EST.ap+'\nPode confirmar?</div><button class="btn" id="enviar">Enviar no WhatsApp</button><button class="btn sec" id="recomecar">Recomeçar</button>';}
+  t.innerHTML=bar+h;
+}
+document.getElementById("tela").addEventListener("click",function(e){
+  var b=e.target.closest("button");if(!b)return;
+  if(b.dataset.a){EST.aula=+b.dataset.a;EST.passo=1;evento("ViewContent","Escolheu "+AULAS[EST.aula][0]);}
+  else if(b.dataset.d){EST.dia=b.dataset.d;}
+  else if(b.dataset.h){EST.hora=b.dataset.h;EST.passo=2;evento("EscolheuHorario",EST.dia+" às "+EST.hora);}
+  else if(b.dataset.p){EST.ap=+b.dataset.p;EST.passo=3;}
+  else if(b.id==="enviar"){evento("Schedule","Agendamento enviado (evento de otimização)");evento("→ painel","Card novo em Avaliações · Pediu horário");b.textContent="Mensagem pronta (exemplo)";b.disabled=true;return;}
+  else if(b.id==="recomecar"){EST={passo:0,aula:null,dia:null,hora:null,ap:null};}
+  tela();
+});
+tela();evento("PageView","Abriu a página pelo anúncio");
+
+// HORÁRIOS VAZIOS
+(function(){
+  var m=document.getElementById("mapa"),h='<div></div>',livres=0,lista=[];
+  DIAS.forEach(function(d){h+='<div class="t">'+d+'</div>';});
+  HORAS.forEach(function(hr,hi){
+    h+='<div class="hh">'+hr+'</div>';
+    DIAS.forEach(function(d,di){
+      var t=TURMAS.filter(function(x){return x.d===di&&x.h===hi&&x.tipo!=="Avaliação"&&!x.ind;})[0];
+      if(!t){h+='<div class="c v0">—</div>';return;}
+      var l=t.tot-t.oc;livres+=l;if(l>0)lista.push({t:t,l:l});
+      var cls=l===0?"v1":l<=2?"v2":"v3";
+      h+='<div class="c '+cls+'"><b>'+(l===0?"cheia":l)+'</b>'+(l===0?"":l===1?"vaga":"vagas")+'</div>';
+    });
+  });
+  m.innerHTML=h;
+  document.getElementById("vg-tit").textContent="Esta semana sobram "+livres+" aparelhos";
+  lista.sort(function(a,b){return b.l-a.l;});
+  var lv=document.getElementById("lista-vagas");
+  lv.innerHTML=lista.slice(0,5).map(function(x,i){
+    return '<div class="vaga"><span><b>'+DIAS[x.t.d]+' · '+HORAS[x.t.h]+'</b><small>'+x.t.tipo+' · '+x.t.nivel+' · '+x.l+' de '+x.t.tot+' livres</small></span><button class="mini'+(i===0?" sel":"")+'" data-i="'+i+'">Usar no anúncio</button></div>';
+  }).join("");
+  var NOMEDIA={Seg:"segunda",Ter:"terça",Qua:"quarta",Qui:"quinta",Sex:"sexta",Sáb:"sábado"};
+  function usar(i){
+    var x=lista[i],dia=NOMEDIA[DIAS[x.t.d].split(" ")[0]],hr=HORAS[x.t.h].replace(":00","h");
+    document.getElementById("an-tit").textContent=(x.l>=3?"Vagas abertas":"Últimos "+(x.t.tipo==="Mat"?"lugares":"reformers"))+" para "+dia+" às "+hr;
+    document.getElementById("an-txt").textContent=x.t.tipo+" "+x.t.nivel.toLowerCase()+". Avaliação com fisioterapeuta antes da primeira aula.";
+    document.getElementById("an-pub").textContent="Público: mulheres de 28 a 55 anos, até 5 km do estúdio. Sai do ar quando a turma enche.";
+    lv.querySelectorAll(".mini").forEach(function(b){b.classList.toggle("sel",+b.dataset.i===i);});
+  }
+  lv.addEventListener("click",function(e){var b=e.target.closest(".mini");if(b)usar(+b.dataset.i);});
+  if(lista.length)usar(0);
+})();
+
+// ÁREA DA ALUNA
+var AL={aba:0,remarcou:false};
+function anel(v,tot){var c=2*Math.PI*30,f=c*(1-v/tot);return '<svg width="76" height="76" viewBox="0 0 76 76" aria-hidden="true"><circle cx="38" cy="38" r="30" fill="none" stroke="var(--linha)" stroke-width="7"/><circle cx="38" cy="38" r="30" fill="none" stroke="var(--salvia)" stroke-width="7" stroke-linecap="round" stroke-dasharray="'+c.toFixed(1)+'" stroke-dashoffset="'+f.toFixed(1)+'" transform="rotate(-90 38 38)"/><text x="38" y="43" text-anchor="middle" style="font-size:16px;font-weight:600;fill:var(--ink)">'+v+'</text></svg>';}
+function telaAluna(){
+  var t=document.getElementById("tela-aluna"),h='<span class="rot">Studio Exemplo</span><h4>Oi, Carla</h4><div class="aba">'+["Início","Evolução","Aulas"].map(function(n,i){return '<button data-ab="'+i+'" class="'+(AL.aba===i?"sel":"")+'">'+n+'</button>';}).join("")+'</div>';
+  if(AL.aba===0){
+    h+=AL.remarcou?'<div class="prox"><span class="rot">Próxima aula</span><b>Quinta, 03/12 · 18h</b><small>Reformer intermediário · Reformer 3</small><span class="ok-msg">Remarcada. Usou 1 reposição.</span></div>'
+      :'<div class="prox"><span class="rot">Próxima aula</span><b>Terça, 01/12 · 8h</b><small>Reformer intermediário · Reformer 3 · com Ana</small><button class="btn sec" id="remarcar" style="margin-top:6px">Remarcar</button></div>';
+    h+='<div class="prox"><div class="anel">'+anel(5,8)+'<div><b style="font-size:19px">5 aulas restantes</b><br><small>Plano 2x/semana · vence 18/12</small></div></div></div>';
+    h+='<div><div class="lin"><span>Reposições disponíveis</span><span>'+(AL.remarcou?0:1)+'</span></div><div class="lin"><span>Frequência no mês</span><span>92%</span></div></div>';
+  }
+  if(AL.aba===1){
+    var v=ALUNAS[0][6],pts=v.map(function(x,j){return (14+j*37)+","+(110-x*10);}).join(" ");
+    h+='<div class="prox"><span class="rot">Dor nas costas</span><b>De 7 para 3</b><small>em 8 semanas de aula</small><svg viewBox="0 0 290 120" width="100%" aria-label="Dor caiu de 7 para 3"><polyline points="'+pts+'" fill="none" stroke="var(--salvia)" stroke-width="2.5"/><circle cx="'+(14+7*37)+'" cy="'+(110-v[7]*10)+'" r="5" fill="var(--salvia)"/></svg></div>';
+    h+='<div><div class="lin"><span>Flexão anterior</span><span>−15 cm → −4 cm</span></div><div class="lin"><span>Aulas feitas</span><span>23</span></div><div class="lin"><span>Nota da instrutora</span><span>subir mola</span></div></div>';
+  }
+  if(AL.aba===2){
+    h+='<div>'+[["Ter 01/12 · 08h","Reformer 3"],["Qui 03/12 · 18h","Reformer 3"],["Ter 08/12 · 08h","Reformer 3"],["Qui 10/12 · 18h","Reformer 5"]].map(function(a){return '<div class="lin"><span>'+a[0]+'</span><span>'+a[1]+'</span></div>';}).join("")+'</div><button class="btn sec">Ver horários com vaga</button>';
+  }
+  t.innerHTML=h;
+}
+document.getElementById("tela-aluna").addEventListener("click",function(e){
+  var b=e.target.closest("button");if(!b)return;
+  if(b.dataset.ab){AL.aba=+b.dataset.ab;}else if(b.id==="remarcar"){AL.remarcou=true;}else return;
+  telaAluna();
+});
+telaAluna();
+
+// ÍCONES DO MENU
+var ICO={hoje:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+agenda:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+avaliacoes:'<path d="M4 5h16l-6 8v6l-4-2v-4z"/>',
+alunas:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>',
+planos:'<rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 11h18"/>',
+aluna:'<rect x="7" y="2" width="10" height="20" rx="3"/><path d="M11 18h2"/>',
+vagas:'<rect x="3" y="8" width="18" height="8" rx="4"/><path d="M7 12h.01M12 12h.01"/>',
+resultados:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+app:'<path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>'};
+document.querySelectorAll("#menu a").forEach(function(a){var i=a.querySelector("i");if(i&&ICO[a.dataset.v])i.outerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+ICO[a.dataset.v]+'</svg>';});
+
+// ROTAS
+var VIEWS=["hoje","agenda","avaliacoes","alunas","planos","aluna","vagas","resultados","app"];
+function rota(){
+  var v=location.hash.slice(1);if(VIEWS.indexOf(v)<0)v="hoje";
+  VIEWS.forEach(function(x){document.getElementById("v-"+x).classList.toggle("on",x===v);});
+  document.querySelectorAll("#menu a").forEach(function(a){a.classList.toggle("on",a.dataset.v===v);});
+}
+window.addEventListener("hashchange",rota);rota();
+document.getElementById("estudio").addEventListener("change",function(){
+  document.getElementById("hj-tit").textContent=this.value==="viv"?"Hoje o estúdio está 78% ocupado.":"Hoje o estúdio está 64% ocupado.";
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,154 @@
+<title>Marca Mola</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=DM+Sans:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: prancha de marca — 3 opções de logo lado a lado, depois a recomendada aplicada (ícone, login, menu, WhatsApp, cartão). */
+:root{
+  --bg:#F3E8DF; --sup:#FBF6F1; --ink:#2F3337; --soft:#55595E; --mut:#8C8278;
+  --linha:#E3D6CA; --azul:#5C7585; --azul2:#E2E8EA; --caramelo:#9A7254; --rosa:#EAD9CA;
+  --disp:'Cormorant Garamond',Georgia,serif; --txt:'DM Sans',system-ui,sans-serif;
+  color-scheme:light;
+}
+body{background:var(--bg);color:var(--ink);font-family:var(--txt);padding-block:40px 72px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+main{max-width:1120px;margin:0 auto;display:flex;flex-direction:column;gap:30px}
+h1{font-family:var(--disp);font-weight:500;font-size:40px;margin:0;line-height:1.1}
+h2{font-family:var(--disp);font-weight:600;font-size:26px;margin:0}
+.rot{font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--caramelo);font-weight:600;margin:0}
+p{margin:0}
+.sub{color:var(--soft);max-width:68ch}
+.opcoes{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.opcoes>*{min-width:0}
+.op{background:var(--sup);border:1px solid var(--linha);border-radius:26px;padding:22px;display:flex;flex-direction:column;gap:14px}
+.op.rec{border:1.5px solid var(--azul)}
+.palco{background:var(--bg);border-radius:18px;min-height:190px;display:flex;align-items:center;justify-content:center;padding:20px}
+.op .tag{align-self:flex-start;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;background:var(--azul);color:var(--sup);border-radius:999px;padding:4px 10px}
+
+/* A — wordmark com anel no lugar do O */
+.wm{font-family:var(--disp);font-weight:500;color:var(--azul);line-height:1;display:inline-flex;align-items:baseline;letter-spacing:.04em;white-space:nowrap}
+.wm svg{width:.6em;height:.6em;margin:0 .03em;align-self:center;transform:translateY(.08em)}
+/* B — símbolo de espiral + palavra */
+.combo{display:flex;align-items:center;gap:14px}
+.combo svg{width:58px;height:58px;flex:none}
+.caps{font-family:var(--disp);font-weight:500;letter-spacing:.3em;color:var(--azul);line-height:1}
+/* C — monograma */
+.mono{display:flex;flex-direction:column;align-items:center;gap:10px}
+.mono svg{width:84px;height:84px}
+
+.frase{font-size:10.5px;letter-spacing:.28em;text-transform:uppercase;color:var(--caramelo);font-weight:600}
+
+.hero{background:var(--sup);border:1px solid var(--linha);border-radius:32px;padding:60px 24px;display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center}
+.hero .wm{font-size:clamp(84px,15vw,150px)}
+
+.grade{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.grade>*{min-width:0}
+.cx{background:var(--sup);border:1px solid var(--linha);border-radius:24px;padding:22px;display:flex;flex-direction:column;gap:14px}
+.icones{display:flex;gap:16px;align-items:flex-end;flex-wrap:wrap}
+.ic{width:88px;height:88px;border-radius:22px;background:var(--azul);display:flex;align-items:center;justify-content:center}
+.ic.c{background:var(--bg);border:1px solid var(--linha)}
+.ic.p{width:54px;height:54px;border-radius:14px}
+.ic svg{width:56%;height:56%}
+.icones span{display:block;text-align:center;font-size:11px;color:var(--mut);margin-top:6px}
+.tela{background:var(--bg);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.tela .wm{font-size:40px}
+.campo{height:34px;border:1px solid var(--linha);border-radius:10px;background:var(--sup)}
+.botao{height:36px;border-radius:999px;background:var(--ink);color:var(--bg);display:flex;align-items:center;justify-content:center;font-weight:600;font-size:13px}
+.menu{display:flex;flex-direction:column;gap:3px}
+.menu .wm{font-size:34px;margin-bottom:2px}
+.menu i{font-style:normal;padding:8px 10px;border-radius:10px;color:var(--soft);font-size:13px}
+.menu i.on{background:var(--bg);color:var(--azul);font-weight:600}
+.zap{background:#E7DDD3;border-radius:18px;padding:14px}
+.bolha{background:var(--sup);border-radius:14px;overflow:hidden}
+.bolha .img{background:var(--bg);padding:26px;display:flex;justify-content:center}
+.bolha .img .wm{font-size:46px}
+.bolha .txt{padding:10px 12px;font-size:12.5px;color:var(--soft)}
+.bolha .txt b{display:block;color:var(--ink);font-size:13px}
+.cartao{background:var(--azul);border-radius:16px;aspect-ratio:1.75;max-width:100%;padding:20px;display:flex;flex-direction:column;justify-content:space-between}
+.cartao .wm{font-size:44px;color:var(--sup)}
+.cartao small{color:#E9E3DA;font-size:10px;letter-spacing:.24em;text-transform:uppercase;font-weight:600}
+.cores{display:flex;gap:10px;flex-wrap:wrap}
+.cor{width:62px;display:flex;flex-direction:column;gap:6px;font-size:11px;color:var(--mut)}
+.cor i{display:block;height:46px;border-radius:12px;border:1px solid var(--linha)}
+.cor i.a{background:var(--azul)}.cor i.b{background:var(--caramelo)}.cor i.c{background:var(--bg)}.cor i.d{background:var(--sup)}.cor i.e{background:var(--ink)}
+@media (max-width:900px){.opcoes,.grade{grid-template-columns:1fr}}
+</style>
+
+<main>
+  <div><p class="rot">Marca do sistema</p><h1>Três caminhos para o Mola</h1>
+    <p class="sub">Todos usam as mesmas cores e letras do sistema. A diferença está no desenho que representa o pilates.</p></div>
+
+  <div class="opcoes">
+    <div class="op rec"><span class="tag">Recomendado</span>
+      <div class="palco"><span class="wm" style="font-size:78px" id="wm-a"></span></div>
+      <h2>A · O anel no lugar do "o"</h2>
+      <p class="sub">O "o" vira o anel de pilates (magic circle), que é uma mola em forma de círculo. É único, fácil de lembrar e só quem é do pilates pensaria nisso.</p>
+    </div>
+    <div class="op">
+      <div class="palco"><div class="combo"><svg viewBox="0 0 64 64" aria-hidden="true" id="sim-b"></svg><span class="caps" style="font-size:46px">MOLA</span></div></div>
+      <h2>B · Símbolo de mola</h2>
+      <p class="sub">Uma mola de verdade vista de lado, ao lado do nome. Fica clara, mas é mais comum e lembra peça de oficina.</p>
+    </div>
+    <div class="op">
+      <div class="palco"><div class="mono"><svg viewBox="0 0 84 84" aria-hidden="true" id="sim-c"></svg><span class="caps" style="font-size:26px">MOLA</span></div></div>
+      <h2>C · Monograma "M"</h2>
+      <p class="sub">Um M feito com uma linha só, que sobe e desce como a mola do reformer. É elegante, mas o M sozinho fala menos de pilates.</p>
+    </div>
+  </div>
+
+  <div class="hero">
+    <p class="rot">Opção A aplicada</p>
+    <span class="wm" id="wm-hero"></span>
+    <span class="frase">Gestão para pilates e fisioterapia</span>
+  </div>
+
+  <div class="grade">
+    <div class="cx"><p class="rot">Ícone do app</p>
+      <div class="icones">
+        <div><div class="ic"><svg viewBox="0 0 64 64" class="anel-ic" data-cor="#FBF6F1"></svg></div><span>azul</span></div>
+        <div><div class="ic c"><svg viewBox="0 0 64 64" class="anel-ic" data-cor="#5C7585"></svg></div><span>creme</span></div>
+        <div><div class="ic p"><svg viewBox="0 0 64 64" class="anel-ic" data-cor="#FBF6F1"></svg></div><span>pequeno</span></div>
+      </div>
+      <p class="sub">No ícone fica só o anel, que funciona até bem pequeno.</p>
+    </div>
+    <div class="cx"><p class="rot">Tela de entrada</p>
+      <div class="tela"><span class="wm"></span><span class="frase">Pilates e fisioterapia</span><div class="campo"></div><div class="campo"></div><div class="botao">Entrar</div></div>
+    </div>
+    <div class="cx"><p class="rot">Menu do sistema</p>
+      <div class="menu"><span class="wm"></span><i class="on">Hoje</i><i>Agenda</i><i>Avaliações</i><i>Alunas e pacientes</i><i>Aulas e serviços</i></div>
+    </div>
+    <div class="cx"><p class="rot">Link no WhatsApp</p>
+      <div class="zap"><div class="bolha"><div class="img"><span class="wm"></span></div><div class="txt"><b>Mola · Pilates e fisioterapia</b>Agenda, alunas, avaliações e evolução num lugar só.</div></div></div>
+    </div>
+    <div class="cx"><p class="rot">Cartão de apresentação</p>
+      <div class="cartao"><span class="wm" data-cor="#FBF6F1"></span><small>Gestão para pilates e fisioterapia</small></div>
+    </div>
+    <div class="cx"><p class="rot">Cores</p>
+      <div class="cores"><div class="cor"><i class="a"></i>Azul</div><div class="cor"><i class="b"></i>Caramelo</div><div class="cor"><i class="c"></i>Areia</div><div class="cor"><i class="d"></i>Creme</div><div class="cor"><i class="e"></i>Grafite</div></div>
+      <p class="sub">O anel sempre em caramelo; as letras em azul.</p>
+    </div>
+  </div>
+</main>
+
+<script>
+// anel de pilates: aro + duas almofadas nas laterais
+function anel(cor, traco){
+  return '<circle cx="32" cy="32" r="21" fill="none" stroke="'+cor+'" stroke-width="'+traco+'"/>'+
+    '<rect x="4" y="25" width="9" height="14" rx="4.5" fill="'+cor+'"/>'+
+    '<rect x="51" y="25" width="9" height="14" rx="4.5" fill="'+cor+'"/>';
+}
+function wordmark(el, corLetra){
+  var c = corLetra || getComputedStyle(document.documentElement).getPropertyValue("--azul").trim();
+  el.innerHTML = '<span>m</span><svg viewBox="0 0 64 64" aria-hidden="true">'+anel("#9A7254",6)+'</svg><span>la</span>';
+  el.setAttribute("aria-label","Mola");
+  if (corLetra) el.style.color = corLetra;
+}
+document.querySelectorAll(".wm").forEach(function(el){ wordmark(el, el.dataset.cor); });
+document.querySelectorAll(".anel-ic").forEach(function(s){ s.innerHTML = anel(s.dataset.cor, 6.5); });
+
+// B: mola vista de lado (elipses inclinadas)
+var b = "";
+for (var i=0;i<5;i++){ b += '<ellipse cx="'+(14+i*9)+'" cy="32" rx="6" ry="18" transform="rotate(18 '+(14+i*9)+' 32)" fill="none" stroke="#9A7254" stroke-width="2.6"/>'; }
+document.getElementById("sim-b").innerHTML = b;
+
+// C: M em linha contínua com pontas arredondadas
+document.getElementById("sim-c").innerHTML = '<path d="M14 68 V24 Q14 14 22 18 L42 46 L62 18 Q70 14 70 24 V68" fill="none" stroke="#9A7254" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 68 h8 M62 68 h8" stroke="#5C7585" stroke-width="5" stroke-linecap="round"/>';
+</script>
